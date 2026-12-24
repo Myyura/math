@@ -1,0 +1,25 @@
+Lb2 Lb3 Lr1 Lr2 v0 w
+Lb3 Lb2 Lb4 Lr2 Lr3 w
+Lb4 Lb3 Lb5 Lr3 Lr4 w
+Lb5 Lb4 Lr0 Lr4 v1 w
+Lc Lr0 Lr1 Lr2 Lr3 Lr4
+Lr0 Lb5 Lc Lr1 Lr4 v1
+Lr1 Lb2 Lc Lr0 Lr2 v0
+Lr2 Lb2 Lb3 Lc Lr1 Lr3
+Lr3 Lb3 Lb4 Lc Lr2 Lr4
+Lr4 Lb4 Lb5 Lc Lr0 Lr3
+Rb2 Rb3 Rr1 Rr2 v3 w
+Rb3 Rb2 Rb4 Rr2 Rr3 w
+Rb4 Rb3 Rb5 Rr3 Rr4 w
+Rb5 Rb4 Rr0 Rr4 v2 w
+Rc Rr0 Rr1 Rr2 Rr3 Rr4
+Rr0 Rb5 Rc Rr1 Rr4 v2
+Rr1 Rb2 Rc Rr0 Rr2 v3
+Rr2 Rb2 Rb3 Rc Rr1 Rr3
+Rr3 Rb3 Rb4 Rc Rr2 Rr4
+Rr4 Rb4 Rb5 Rc Rr0 Rr3
+v0 Lb2 Lr1 v1 v2 w
+v1 Lb5 Lr0 v0 v3 w
+v2 Rb5 Rr0 v0 v3 w
+v3 Rb2 Rr1 v1 v2 w
+w Lb2 Lb3 Lb4 Lb5 Rb2 Rb3 Rb4 Rb5 v0 v1 v2 v3

@@ -1,6 +1,7 @@
 """Reproduce the computational checks in "The Smallest Three-Connected Disk-Fullerenes with a Prescribed Boundary Length".
 
 Run `python3 replay.py` to check the constructions for h = 12 through 100.
+Run `python3 replay.py --witness 13` to print the 26-vertex adjacency list.
 Run `python3 replay.py --plantri /path/to/plantri` with plantri 5.8 to
 reproduce Table 1 as well. The Python code uses only the standard library.
 """
@@ -80,6 +81,63 @@ def verify(h, faces):
         raise ValueError(f"h={h}: unexpected degrees {degrees}")
 
 
+def matching_exists(adj, remaining):
+    if not remaining:
+        return True
+    x = min(remaining)
+    return any(matching_exists(adj, remaining - {x, y})
+               for y in adj[x] & remaining)
+
+
+def dual_graph(h, faces):
+    """Translate the appendix labels to those used in the strip proof."""
+    labels = {"peak": "w", "y": "v0", "x": "v1"}
+    labels.update({f"t{i}": f"v{i+2}" for i in range(h - 10)})
+    adj = defaultdict(set)
+    for a, b in edge_counts(faces):
+        x, y = labels.get(a, a), labels.get(b, b)
+        adj[x].add(y)
+        adj[y].add(x)
+    six = {v for v, row in adj.items() if len(row) == 6}
+    if len(six) != 6 or matching_exists(adj, six) != (h in (12, 13)):
+        raise ValueError(f"h={h}: unexpected matching criterion")
+    return adj
+
+
+def witness(m):
+    """The spanning subgraph in Corollary 7, with one vertex of degree m."""
+    h = m if m <= 13 else m + 2
+    k = h - 10
+    faces = triangulation(h)
+    verify(h, faces)
+    adj = dual_graph(h, faces)
+    remove = [("Lr0", "v0"), ("Rr0", f"v{k+1}")]
+    if m <= 13:
+        remove.append(("v1", f"v{k}"))
+    else:
+        remove.extend([("w", "v1"), ("w", f"v{k}")])
+    for u, v in remove:
+        adj[u].remove(v)
+        adj[v].remove(u)
+    if (len(adj) != h + 13 or len(adj["w"]) != m
+            or any(len(adj[x]) != 5 for x in adj if x != "w")
+            or not connected(adj)
+            or not any(adj[x] & adj[y] for x in adj for y in adj[x])):
+        raise ValueError(f"m={m}: incorrect subgraph")
+    return adj
+
+
+def check_constructions():
+    for h in range(12, 101):
+        faces = triangulation(h)
+        verify(h, faces)
+        dual_graph(h, faces)
+    print("Verified 89 triangulated spheres and matching tests for h=12,...,100.")
+    for m in range(12, 99):
+        witness(m)
+    print("Verified 87 subgraphs with degree set {5,m} for m=12,...,98.")
+
+
 def census(program):
     targets = {
         (5,) * (h + 6) + (6,) * s + (h,): (h, s)
@@ -114,9 +172,14 @@ def census(program):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plantri", metavar="PATH", help="also enumerate orders 18 to 27")
+    parser.add_argument("--witness", metavar="M", type=int, help="print a degree-set example")
     args = parser.parse_args()
-    for h in range(12, 101):
-        verify(h, triangulation(h))
-    print("Verified 89 triangulated spheres for h=12,...,100.")
+    if args.witness is not None:
+        if args.witness < 12 or args.plantri:
+            parser.error("--witness needs M >= 12 and cannot be used with --plantri")
+        for vertex, row in sorted(witness(args.witness).items()):
+            print(vertex, *sorted(row))
+        raise SystemExit(0)
+    check_constructions()
     if args.plantri:
         census(args.plantri)

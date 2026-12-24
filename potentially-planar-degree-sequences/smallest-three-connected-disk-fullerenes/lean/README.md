@@ -1,8 +1,8 @@
 # Three-connected disk-fullerenes
 
-This directory archives the Lean proof of Theorem 1 of *The Smallest Three-Connected Disk-Fullerenes with a Prescribed Boundary Length*. For every integer $h \ge 12$, a three-connected $h$-disk-fullerene has at least six hexagons. For each $h$, exactly one graph up to isomorphism attains this bound. It has $h+6$ pentagons and $2h+22$ vertices.
+This directory archives the Lean proofs of Theorem 1 and Corollary 7 of *The Smallest Three-Connected Disk-Fullerenes with a Prescribed Boundary Length*. For every integer $h \ge 12$, a three-connected $h$-disk-fullerene has at least six hexagons. For each $h$, exactly one graph up to isomorphism attains this bound. It has $h+6$ pentagons and $2h+22$ vertices.
 
-## Statement and proof
+## Theorem 1
 
 The formal statement is `DiskFullerene.MainStatement`. The embedding is represented by cyclic neighbor lists and oriented face boundaries. The faces cover each directed edge once and give Euler characteristic two. Three-connectivity is expressed by reachability after deletion of at most two vertices. Uniqueness uses isomorphism of the underlying graphs, allowing relabeling and reflection. The interpretation as a plane embedding uses the standard correspondence between rotation systems and cellular embeddings in orientable surfaces. A separate formalization of that topological correspondence is outside the scope of this archive. [Definitions and statement](DiskFullerene/Map.lean)
 
@@ -15,6 +15,20 @@ The formal statement is `DiskFullerene.MainStatement`. The embedding is represen
 
 One local classification enumerates the 32,768 simple graphs on six labeled vertices. Its cases are checked by kernel reduction. The boundary length in the main theorem remains an arbitrary parameter. [Finite classification](DiskFullerene/SixTable.lean)
 
+The formal route to the main theorem uses [the chord criterion](DiskFullerene/CoreChord.lean), [the two terminal regions](DiskFullerene/TerminalInterior.lean), [the six-vertex end](DiskFullerene/TerminalCap.lean), and [the strip traversal](DiskFullerene/OrderedTrace.lean). The proofs of intermediate results sometimes differ from the paper.
+
+## Corollary 7
+
+| Result | Lean declaration |
+| --- | --- |
+| Perfect matching of the six degree-six vertices exactly for $h=12,13$ | [`hexagon_matching_iff`](DiskFullerene/DegreeSets.lean) |
+| Deletion for an arbitrary equality map of the chosen order | [`degree_set_subgraph`](DiskFullerene/DegreeSets.lean) |
+| Existence of a spherical host and a spanning subgraph with one degree $m$ and all other degrees five | [`degree_set_examples`](DiskFullerene/DegreeSets.lean) |
+
+[HexMatching.lean](DiskFullerene/HexMatching.lean) treats the two triples on the canonical labels, with $n=h-12$. A matching pairs adjacent degree-six vertices by a fixed-point-free involution. [Deletion.lean](DiskFullerene/Deletion.lean) checks the deleted edges and counts the remaining degrees. [DegreeSets.lean](DiskFullerene/DegreeSets.lean) uses the bijection from Theorem 1 to transfer both results to the faces of a map satisfying the original definition. Its `TwoDegrees` predicate records the order, a symmetric loopless relation contained in the spherical dual, a surviving triangle, and every degree. Planarity follows from the host embedding. The construction gives upper bounds.
+
+The symmetry argument in Corollary 6 is a paper proof. The numerical sample in Table 1 is checked by the separate Python script. Neither is a dependency of the two formal results.
+
 ## Reproduce the checks
 
 The project uses Lean 4.34.1 and the standard library bundled with Lean. From this directory run
@@ -25,7 +39,7 @@ lake env lean Audit.lean
 LEAN_NUM_THREADS=3 lake env leanchecker -v DiskFullerene
 ```
 
-The audit checks that `main_theorem` has exactly the declared type and prints its axiom dependencies. The final command rechecks the compiled project modules in the Lean kernel. The axiom output for the main theorem is
+The audit checks that `main_theorem` has exactly the declared type and prints the types and axiom dependencies of the numbered results. The final command rechecks the compiled project modules in the Lean kernel. The main theorem and the three Corollary 7 declarations above use the same three standard axioms. For example, the main theorem reports
 
 ```text
 'DiskFullerene.main_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]

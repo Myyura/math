@@ -4,10 +4,20 @@ Zhe Zhang and Renwen Tian
 
 A disk-fullerene is a two-connected cubic plane graph whose outer boundary is a cycle and whose inner faces are pentagons or hexagons. For every boundary length $h \ge 12$, Theorem 1 shows that a three-connected disk-fullerene has at least six hexagons. Up to graph isomorphism, the construction of Deza, Dutour Sikirić and Shtogrin is the unique graph attaining this bound. It has $h+6$ pentagons and $2h+22$ vertices. In particular, the smallest three-connected example with boundary length 12 has 46 vertices.
 
-## Lean verification
+The six hexagons come in two triples. Can they be paired along shared edges? Corollary 7 shows that they can precisely for $h=12,13$. Deleting the corresponding edges of the dual produces planar graphs of orders 25 and 26 with degree sets $\{5,12\}$ and $\{5,13\}$. A related deletion gives order $m+15$ for $m\ge14$ and degree set $\{5,m\}$.
 
-The Lean 4.34.1 formalization proves the lower bound, the construction and uniqueness for every boundary length covered by the theorem. The guide gives the definitions, theorem index and kernel replay commands. [Main theorem](lean/DiskFullerene/Main.lean) · [Lean guide](lean/README.md)
+## Proofs and data
 
-## Computational verification
+| Paper | Formal proof | Reproducible data |
+| --- | --- | --- |
+| Theorem 1, minimum and uniqueness | [Main.lean](lean/DiskFullerene/Main.lean) | [Triangular face lists](verification/extremal-faces.csv) |
+| Corollary 7, matching and degree sets | [DegreeSets.lean](lean/DiskFullerene/DegreeSets.lean) | [25 vertices](verification/m12.adj) and [26 vertices](verification/m13.adj) |
+| Table 1, small orders | Finite enumeration with plantri 5.8 | [Totals](verification/census-by-order.csv) and [matches](verification/table-1.csv) |
 
-From this paper directory, run `python3 verification/replay.py` to check the 89 extremal constructions for boundary lengths 12 through 100. The same script can reproduce the small-order census in Table 1 using plantri 5.8. [Verification guide](verification/README.md) · [Python script](verification/replay.py)
+The [Lean guide](lean/README.md) gives the formal statements, their scope, and kernel replay instructions. The [verification guide](verification/README.md) explains how to regenerate and check the data with [replay.py](verification/replay.py).
+
+## The 26-vertex example
+
+![Degree-13 dual disk with three dashed matching edges](verification/m13.svg)
+
+First add a vertex $w$ in the outer face and join it to the thirteen hollow vertices. Then remove the three dashed edges. Each vertex other than $w$ now has degree five. The example supplies an upper bound on the least order for this degree set.

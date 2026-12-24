@@ -1,3 +1,4 @@
 import DiskFullerene.Main
 import DiskFullerene.Examples
 import DiskFullerene.LowerPolygon
+import DiskFullerene.DegreeSets
