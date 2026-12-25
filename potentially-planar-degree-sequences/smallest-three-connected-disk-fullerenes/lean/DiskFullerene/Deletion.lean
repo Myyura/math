@@ -1,4 +1,5 @@
 import DiskFullerene.Construction
+import DiskFullerene.Separation
 
 namespace DiskFullerene.Construction
 
@@ -124,6 +125,62 @@ theorem subDegreeCap (n : Nat) (s : Bool) (u : Fin 10) :
 
 private theorem mem_cap (n : Nat) (s : Bool) (u : Fin 10) : cap s u ∈ vertices n := by
   cases s <;> simp [vertices]
+
+/-- Both ends must belong to the finite list. In particular, a walk cannot
+    use a spine label outside the strip. -/
+def subEdge (n : Nat) (u v : Vertex) : Prop :=
+  u ∈ vertices n ∧ v ∈ vertices n ∧ subAdj n u v = true
+
+private theorem from_pole (n : Nat) (v : Vertex) (hv : v ∈ vertices n) :
+    Separation.Walk (subEdge n) pole v := by
+  have hp : pole ∈ vertices n := by simp [vertices]
+  cases v with
+  | pole => exact .refl
+  | cap s u =>
+    -- The pole reaches every outer cap vertex directly. All edges inside
+    -- the cap survive, including a path from local vertex 6 to its centre.
+    have outer (i : Fin 10) (hi : 6 ≤ i.val) :
+        Separation.Walk (subEdge n) pole (cap s i) := by
+      refine .step .refl ⟨hp, mem_cap n s i, ?_⟩
+      simp [subAdj, adj, removed, hi]
+    have internal (i j : Fin 10) (edge : capEdge i.val j.val = true) :
+        subEdge n (cap s i) (cap s j) := by
+      refine ⟨mem_cap n s i, mem_cap n s j, ?_⟩
+      simp [subAdj, adj, removed, edge]
+    have centre := ((outer 6 (by decide)).step (internal 6 2 (by decide))).step
+      (internal 2 0 (by decide))
+    have casesCap : ∀ i : Fin 10, i = 0 ∨ 6 ≤ i.val ∨ capEdge 0 i.val = true := by
+      decide
+    rcases casesCap u with rfl | hu | edge
+    · exact centre
+    · exact outer u hu
+    · exact centre.step (internal 0 u edge)
+  | spine i =>
+    -- Even when the two middle spokes are absent, the two outermost
+    -- spokes and the first and last edges of the spine remain.
+    have spoke (j : Nat) (mem : spine j ∈ vertices n) (h₁ : j ≠ 1) (h₂ : j ≠ n+2) :
+        Separation.Walk (subEdge n) pole (spine j) := by
+      refine .step .refl ⟨hp, mem, ?_⟩
+      simp [subAdj, adj, removed, h₁, h₂]
+    by_cases h₁ : i = 1
+    · subst i
+      have mem : spine 0 ∈ vertices n := mem_spine (by omega)
+      refine (spoke 0 mem (by omega) (by omega)).step ⟨mem, hv, ?_⟩
+      simp [subAdj, adj, stripEdge, removed]
+    by_cases h₂ : i = n+2
+    · subst i
+      have mem : spine (n+3) ∈ vertices n := mem_spine (by omega)
+      refine (spoke (n+3) mem (by omega) (by omega)).step ⟨mem, hv, ?_⟩
+      simp [subAdj, adj, stripEdge, removed]
+    exact spoke i hv h₁ h₂
+
+/-- All vertices of the spanning subgraph are joined by walks of retained edges. -/
+theorem deletion_connected (n : Nat) (u v : Vertex)
+    (hu : u ∈ vertices n) (hv : v ∈ vertices n) :
+    Separation.Walk (subEdge n) u v := by
+  have sym (x y : Vertex) (h : subEdge n x y) : subEdge n y x :=
+    ⟨h.2.1, h.1, (subAdj_symm n y x).trans h.2.2⟩
+  exact ((from_pole n u hu).symm sym).trans (from_pole n v hv)
 
 private theorem end_spine {n i : Nat} (hi : i < n+4) (outer : i < 2 ∨ n+2 ≤ i) :
     ∃ w ∈ vertices n, removed n (spine i) = [w] ∧ adj n (spine i) w = true := by

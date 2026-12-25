@@ -1,10 +1,10 @@
-# The Smallest Three-Connected Disk-Fullerenes with a Prescribed Boundary Length
+# Smallest Three-Connected Disk-Fullerenes of Prescribed Boundary Length
 
 Zhe Zhang and Renwen Tian
 
 A disk-fullerene is a two-connected cubic plane graph whose outer boundary is a cycle and whose inner faces are pentagons or hexagons. For every boundary length $h \ge 12$, Theorem 1 shows that a three-connected disk-fullerene has at least six hexagons. Up to graph isomorphism, the construction of Deza, Dutour Sikirić and Shtogrin is the unique graph attaining this bound. It has $h+6$ pentagons and $2h+22$ vertices. In particular, the smallest three-connected example with boundary length 12 has 46 vertices.
 
-The six hexagons come in two triples. Can they be paired along shared edges? Corollary 7 shows that they can precisely for $h=12,13$. Deleting the corresponding edges of the dual produces planar graphs of orders 25 and 26 with degree sets $\{5,12\}$ and $\{5,13\}$. A related deletion gives order $m+15$ for $m\ge14$ and degree set $\{5,m\}$.
+Corollary 7 shows that the six hexagons can be paired along shared edges exactly when $h=12$ or $13$. Deleting the three corresponding edges from the dual gives connected planar graphs of girth three with degree sets $\{5,12\}$ and $\{5,13\}$ on 25 and 26 vertices, respectively. For $m\ge14$, deleting four edges from the dual with $h=m+2$ gives a connected graph of girth three with degree set $\{5,m\}$ on $m+15$ vertices.
 
 ## Proofs and data
 

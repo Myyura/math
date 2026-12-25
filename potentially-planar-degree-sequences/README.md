@@ -10,7 +10,7 @@ Recognition is strongly NP-complete even for graphic sequences of length $n$ wit
 
 [Preprint on arXiv](https://arxiv.org/abs/2611.32060) · [Lean proofs by theorem](characterization-and-complexity/lean/) · [Computational checks](characterization-and-complexity/verification/)
 
-## [The Smallest Three-Connected Disk-Fullerenes with a Prescribed Boundary Length](smallest-three-connected-disk-fullerenes/)
+## [Smallest Three-Connected Disk-Fullerenes of Prescribed Boundary Length](smallest-three-connected-disk-fullerenes/)
 
 How few hexagons can a three-connected cubic plane graph have if its outer face has length $h$ and every inner face is a pentagon or a hexagon? For every $h\ge 12$, the minimum is six, and exactly one graph up to isomorphism attains it. This proves a conjecture of Deza, Dutour Sikirić and Shtogrin. The extremal graph has $h+6$ pentagons and $2h+22$ vertices. In the dual triangulation, the same minimum is the least $s$ for which the degree sequence $(h,5^{h+6},6^s)$ occurs, with exponents denoting multiplicities.
 

@@ -1,4 +1,4 @@
-"""Reproduce the computational checks in "The Smallest Three-Connected Disk-Fullerenes with a Prescribed Boundary Length".
+"""Reproduce the computational checks in "Smallest Three-Connected Disk-Fullerenes of Prescribed Boundary Length".
 
 Run `python3 replay.py` to check the constructions for h = 12 through 100.
 Run `python3 replay.py --witness 13` to print the 26-vertex adjacency list.
@@ -120,10 +120,12 @@ def witness(m):
         adj[u].remove(v)
         adj[v].remove(u)
     if (len(adj) != h + 13 or len(adj["w"]) != m
-            or any(len(adj[x]) != 5 for x in adj if x != "w")
-            or not connected(adj)
-            or not any(adj[x] & adj[y] for x in adj for y in adj[x])):
-        raise ValueError(f"m={m}: incorrect subgraph")
+            or any(len(adj[x]) != 5 for x in adj if x != "w")):
+        raise ValueError(f"m={m}: unexpected order or degrees after edge deletion")
+    if not connected(adj):
+        raise ValueError(f"m={m}: disconnected subgraph after edge deletion")
+    if not any(adj[x] & adj[y] for x in adj for y in adj[x]):
+        raise ValueError(f"m={m}: no triangle remains after edge deletion")
     return adj
 
 
@@ -135,7 +137,7 @@ def check_constructions():
     print("Verified 89 triangulated spheres and matching tests for h=12,...,100.")
     for m in range(12, 99):
         witness(m)
-    print("Verified 87 subgraphs with degree set {5,m} for m=12,...,98.")
+    print("Verified 87 connected subgraphs with degree set {5,m} and girth 3 for m=12,...,98.")
 
 
 def census(program):

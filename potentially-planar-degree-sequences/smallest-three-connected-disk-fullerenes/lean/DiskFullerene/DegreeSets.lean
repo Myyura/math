@@ -55,7 +55,7 @@ def HexagonMatching {M h} (G : IsDiskFullerene M h) : Prop :=
   ∃ p : Face M → Face M, ∀ f, (dualRow G f).length = 6 →
     (dualRow G (p f)).length = 6 ∧ p f ≠ f ∧ p (p f) = f ∧ p f ∈ dualRow G f
 
-/-- The simple subgraph on all faces has a triangle, one vertex of degree m
+/-- The connected simple subgraph on all faces has a triangle, one vertex of degree m
 and all other vertices of degree five. Planarity is witnessed by containment
 in the face adjacency graph of G. -/
 def TwoDegrees {M h} (G : IsDiskFullerene M h) (m N : Nat) : Prop :=
@@ -63,6 +63,7 @@ def TwoDegrees {M h} (G : IsDiskFullerene M h) (m N : Nat) : Prop :=
   ∃ (e : Face M → Face M → Bool) (w : Face M),
     (∀ x y, e x y = e y x) ∧ (∀ x, e x x = false) ∧
     (∀ x y, e x y = true → y ∈ dualRow G x) ∧
+    (∀ x y, Separation.Walk (fun u v => e u v = true) x y) ∧
     (∃ x y z, x ≠ y ∧ y ≠ z ∧ z ≠ x ∧ e x y = true ∧ e y z = true ∧ e z x = true) ∧
     (List.finRange M.faces.length).countP (e w) = m ∧
     ∀ x, x ≠ w → (List.finRange M.faces.length).countP (e x) = 5
@@ -124,10 +125,20 @@ theorem degree_set_subgraph {m : Nat} (hm : 12 ≤ m) {M}
   have order := (L.surjective six).length_eq
   simp only [List.length_map,List.length_finRange] at order
   refine ⟨order.symm.trans size,e,L.label .pole,fun x y => subAdj_symm _ _ _,
-    fun x => subAdj_loopless _ _,?_,?_,?_,?_⟩
+    fun x => subAdj_loopless _ _,?_,?_,?_,?_,?_⟩
   · intro x y edge
     have e' := L.contains _ (right x).1 _ (right y).1 (subAdj_sub edge)
     rwa [(right x).2,(right y).2] at e'
+  · intro x y
+    have lift {u v} (p : Separation.Walk (subEdge n) u v) :
+        Separation.Walk (fun a b => e a b = true) (L.label u) (L.label v) := by
+      induction p with
+      | refl => exact .refl
+      | step _ edge ih =>
+        obtain ⟨ha,hb,ab⟩ := edge
+        exact ih.step (by simp only [e,left _ ha,left _ hb,ab])
+    have p := lift (deletion_connected n (inv x) (inv y) (right x).1 (right y).1)
+    rwa [(right x).2,(right y).2] at p
   · let v (i : Fin 10) := Vertex.cap false i
     have mem (i) : v i ∈ vertices n := by simp [v,vertices]
     have inj (i j) (h : i ≠ j) : L.label (v i) ≠ L.label (v j) := by
@@ -144,7 +155,7 @@ theorem degree_set_subgraph {m : Nat} (hm : 12 ≤ m) {M}
     rw [num]
     exact other _ (right x).1 (fun he => hx ((right x).2.symm.trans (congrArg L.label he)))
 
-/-- Existence, including the spherical host and a triangle in the subgraph. -/
+/-- Existence, including the spherical host, connectivity and a triangle in the subgraph. -/
 theorem degree_set_examples {m : Nat} (hm : 12 ≤ m) :
     ∃ (M : MapData) (G : IsDiskFullerene M (if m ≤ 13 then m else m+2)),
       M.hexagons = 6 ∧ TwoDegrees G m (if m ≤ 13 then m+13 else m+15) := by
