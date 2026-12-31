@@ -88,7 +88,7 @@ private theorem graph_iff (s t : State n) : StateIso.Iso (graph s) (graph t) ↔
     · intro i j; change arc s _ _=arc t _ _
       rw [←proj s,←proj s,←proj t,←proj t,out,out]; exact a _ _
 
-private theorem hasSide_map {p : Equiv.Perm (Fin n)} {s t : State n} (h : Iso p s t) (e : Side n) :
+theorem hasSide_map {p : Equiv.Perm (Fin n)} {s t : State n} (h : Iso p s t) (e : Side n) :
     hasSide t (edgeMap p e)=hasSide s e := by
   unfold hasSide
   have ex : (∃ f, t.blocks (edgeMap p e) f=true ∨ t.blocks f (edgeMap p e)=true) ↔
@@ -97,7 +97,7 @@ private theorem hasSide_map {p : Equiv.Perm (Fin n)} {s t : State n} (h : Iso p 
     simp only [h.blocks]
   simp [h.pending,h.sealed,ex]
 
-private theorem hasVertex_map {p : Equiv.Perm (Fin n)} {s t : State n} (h : Iso p s t) (x) :
+theorem hasVertex_map {p : Equiv.Perm (Fin n)} {s t : State n} (h : Iso p s t) (x) :
     hasVertex t (p x)=hasVertex s x := by
   unfold hasVertex
   have ex : (∃ e, hasSide t e=true ∧ (e.1=p x ∨ e.2=p x)) ↔

@@ -1,0 +1,171 @@
+Arithmetic screen matched groups.txt
+p=8 all=27 required=26 end=250
+p=9 all=66 required=63 end=919
+p=10 all=157 required=148 end=2927
+p=11 all=346 required=303 end=7352
+p=12 all=738 required=723 end=19511
+p=13 all=1498 required=1410 end=44552
+p=14 all=2951 required=2928 end=101717
+p=15 all=5615 required=5454 end=212942
+First part 11055 markers 27 bytes 212942
+Groups 2823 lists 2934493 largest order 41
+Checked 2945521 chains. Check 27 seed markers separately.
+Verified all 27 sphere certificates [(8, 6), (9, 16), (10, 1), (11, 2), (12, 1), (13, 1)]
+low 212942 bytes 4265cdeafb1d0c09598b7a704fac464bda6fc637cd7e30f286aa2b90960567f4
+high 105386781 bytes f14db1f8a12406f213dfad0b5c00a1619ea029661e917d2afaeecd826b27f0cf
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Checking StreamStats
+'SparseBoundary.StreamStats.streaming_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DirectRepairs
+'SparseBoundary.DirectRepairs.bipyramid_spoke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBoundary.DirectRepairs.triangle_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CommonLift
+'SparseBoundary.CommonLift.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBoundary.CommonLift.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBoundary.CommonLift.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBoundary.CommonLift.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBoundary.CommonLift.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GapPairs
+'SparseBoundary.Fan.strict_layout_pairs' depends on axioms: [propext, Quot.sound]
+Checking Narrow
+'HalfBound.Strict.narrow_singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NarrowGraphSplit
+
+Checking NarrowGraphPack
+
+Checking NarrowGraphOrder
+
+Checking NarrowGraph
+'HalfBound.Strict.narrow_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tie
+'HalfBound.Strict.nine_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.nine_graphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SevenCut
+'HalfBound.Strict.seven_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.seven_cut_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Apex
+'HalfBound.Strict.mixed_apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.ext_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Mixed
+'HalfBound.Strict.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Filters
+
+Checking PayChain
+'HalfBound.Strict.pay_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Proof
+'HalfBound.Strict.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Splice
+'HalfBound.Strict.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SpliceStability
+'HalfBound.Strict.full_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.partial_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Restore
+'HalfBound.Strict.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.restore_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.spliceFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Chain
+'HalfBound.Strict.chain_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Four
+'HalfBound.Strict.four_twos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.four_twos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Finish
+'HalfBound.Strict.finish_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking One
+'HalfBound.Strict.one_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Medium
+
+Checking Reduction
+
+Checking Stability
+'HalfBound.Strict.bounds_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Direct
+'HalfBound.Strict.long_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.stability_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.direct_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.direct_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LowOrders
+'HalfBound.Strict.small_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.small_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.symmetric_minimum_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.six_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking StrictRuntime
+
+Checking Seeds
+
+Checking Small
+'HalfBound.Strict.named_forms' depends on axioms: [propext]
+Checking Screen
+'HalfBound.Strict.scan_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.coverage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ scan_checked._native.native_decide.ax_1_1]
+Checking Cover
+
+Checking Data
+'HalfBound.Strict.low_checked' depends on axioms: [low_checked._native.native_decide.ax_1_1]
+'HalfBound.Strict.high_checked' depends on axioms: [high_checked._native.native_decide.ax_1_1]
+Checking Finite
+'HalfBound.Strict.seeds_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.small_candidates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ low_checked._native.native_decide.ax_1_1]
+'HalfBound.Strict.all_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ high_checked._native.native_decide.ax_1_1]
+'HalfBound.Strict.must_pass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ high_checked._native.native_decide.ax_1_1,
+ scan_checked._native.native_decide.ax_1_1]
+'HalfBound.Strict.narrow_singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Wide
+'HalfBound.Strict.wide_strict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ high_checked._native.native_decide.ax_1_1,
+ scan_checked._native.native_decide.ax_1_1]
+Checking Final
+'HalfBound.Strict.maximum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ high_checked._native.native_decide.ax_1_1,
+ low_checked._native.native_decide.ax_1_1,
+ scan_checked._native.native_decide.ax_1_1]
+'HalfBound.Strict.classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ high_checked._native.native_decide.ax_1_1,
+ low_checked._native.native_decide.ax_1_1,
+ scan_checked._native.native_decide.ax_1_1]
+Checking AllOrders
+'HalfBound.Strict.realization_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ high_checked._native.native_decide.ax_1_1,
+ low_checked._native.native_decide.ax_1_1,
+ scan_checked._native.native_decide.ax_1_1]
+'HalfBound.Strict.spectrum_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ high_checked._native.native_decide.ax_1_1,
+ low_checked._native.native_decide.ax_1_1,
+ scan_checked._native.native_decide.ax_1_1]
+'HalfBound.Strict.maximum_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ high_checked._native.native_decide.ax_1_1,
+ low_checked._native.native_decide.ax_1_1,
+ scan_checked._native.native_decide.ax_1_1]
+'HalfBound.Strict.classification_all' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ high_checked._native.native_decide.ax_1_1,
+ low_checked._native.native_decide.ax_1_1,
+ scan_checked._native.native_decide.ax_1_1]
+PASS including the Lean classification and axiom checks

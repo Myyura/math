@@ -12,14 +12,14 @@ def unique (key : Fin k → Nat) : List (Fin k) → List (Fin k)
   | [] => []
   | a::xs => if (xs.map key).contains (key a) then unique key xs else a::unique key xs
 
-private theorem keys_mem (g : Fin k → Nat) (xs : List (Fin k)) (o : Nat) :
+theorem keys_mem (g : Fin k → Nat) (xs : List (Fin k)) (o : Nat) :
     o∈(unique g xs).map g ↔ o∈xs.map g := by
   induction xs with
   | nil => simp [unique]
   | cons a xs ih =>
     by_cases m : g a∈xs.map g <;> simp [unique,m,ih]; grind
 
-private theorem keys_nodup (g : Fin k → Nat) (xs : List (Fin k)) : ((unique g xs).map g).Nodup := by
+theorem keys_nodup (g : Fin k → Nat) (xs : List (Fin k)) : ((unique g xs).map g).Nodup := by
   induction xs with
   | nil => simp [unique]
   | cons a xs ih => by_cases m : g a∈xs.map g <;> simp [unique,m,ih,keys_mem]
@@ -140,7 +140,7 @@ structure Naming (fs : List Face) (s : Inventory) (n : Nat) (C : View)
     (L.tail ((activeReps C).get i)).val=.vertex (perm (i.castLE next)).val
   other : ∀ x : Fin n, (activeReps C).length≤x.val → live s (perm x).val=false
 
-private theorem names (L : Labels fs s C.ribbon.length C) (n : Nat)
+theorem names (L : Labels fs s C.ribbon.length C) (n : Nat)
     (bounded : ∀ x, live s x → x<n) : Nonempty (Naming fs s n C L) := by
   classical
   let reps := activeReps C
@@ -229,13 +229,13 @@ private theorem queryBlock {fs s n C} (L : Labels fs s n C) (a b c d : Fin n) {x
   · rw [(block_flip C b a c d).1,(block_flip C b a d c).2]
     exact blocks_read L b a d c e f by_ ax dv cu
 
-private theorem is_slot (N : Naming fs s n C L) {x : Fin n} {d : Fin C.ribbon.length}
+theorem is_slot (N : Naming fs s n C L) {x : Fin n} {d : Fin C.ribbon.length}
     (m : (activeReps C)[x.val]?=some d) : (L.tail d).val=.vertex (N.perm x).val := by
   obtain ⟨lt,eq⟩ := List.getElem?_eq_some_iff.mp m
   subst d
   exact N.used ⟨x.val,lt⟩
 
-private theorem is_live (N : Naming fs s n C L) {x : Fin n} (h : live s (N.perm x).val) :
+theorem is_live (N : Naming fs s n C L) {x : Fin n} (h : live s (N.perm x).val) :
     ∃ d : Fin C.ribbon.length, (activeReps C)[x.val]?=some d := by
   have lt : x.val<(activeReps C).length := by
     by_contra! no
@@ -277,14 +277,14 @@ private theorem blocks_exact (N : Naming fs s n C L) (x y u v : Fin n) :
       (queryBlock L a b c d (is_slot N am) (is_slot N bm) (is_slot N cm) (is_slot N dm) xy uv).mpr
         ⟨e,em,f,fm,g,j,by assumption⟩⟩
 
-private theorem fill_exact (N : Naming fs s n C L) (ok : replay (fs.flatMap Face.sides)=some s)
+theorem fill_named (N : Naming fs s n C L) (ok : replay (fs.flatMap Face.sides)=some s)
     (t : State n) (M : Model fs s t) :
-    ∃ d : State n, fromView n C t.remaining t.used t.faces=some d ∧ Same d t := by
+    ∃ d : State n, fromView n C t.remaining t.used t.faces=some d ∧ Iso N.perm d t := by
   let reps := activeReps C
   let d : State n := ⟨pairRead reps (fun x y => edgeKind C x y 1),pairRead reps (fun x y => edgeKind C x y 2),
     blockRead C reps,fun x => (reps[x.val]?.map C.counter).getD 0,t.remaining,t.used,t.faces⟩
   refine ⟨d,by simp [fromView,show ¬n<(activeReps C).length from Nat.not_lt.mpr N.next,d,reps],
-    N.perm,?_,?_,?_,?_,rfl,rfl,rfl⟩
+    ?_,?_,?_,?_,rfl,rfl,rfl⟩
   · rintro ⟨x,y⟩
     apply Bool.eq_iff_iff.mpr
     exact (M.pending _ _).trans (pair_exact N _ (pending_sub s) _ (fun a b _ _ h k ne =>
@@ -344,12 +344,12 @@ theorem state_round_trip {fs s bits} (cov : Covered fs s bits) (ok : replay (fs.
   · subst k
     let L : Labels fs s C.ribbon.length C := ⟨tail,onto,keys,roles,links⟩
     obtain ⟨N⟩ := names L n bounded
-    obtain ⟨d,yes,same⟩ := fill_exact N ok t M
+    obtain ⟨d,yes,same⟩ := fill_named N ok t M
     have nonempty : bits≠[] := by
       rintro rfl
       change none = some C at parsed
       contradiction
-    exact ⟨d,by simp [decode,nonempty,parsed,yes],same⟩
+    exact ⟨d,by simp [decode,nonempty,parsed,yes],N.perm,same⟩
 
 #print axioms state_round_trip
 end Recognition.BoundaryState

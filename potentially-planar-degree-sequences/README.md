@@ -1,14 +1,20 @@
-# Planar graph realizations and disk-fullerenes
+# Planar degree sequences
 
-Two papers by Zhe Zhang and Renwen Tian study which degree sequences planar graphs can realize. The first treats arbitrary sequences. The second uses planar duality to study an extremal family of triangulations.
+Zhe Zhang and Renwen Tian
 
 ## [Potentially planar degree sequences: characterization and complexity](characterization-and-complexity/)
 
-Hakimi asked which integer sequences occur as the vertex degrees of a simple planar graph. One characterization uses an interval rule that tracks residual degrees along a disk boundary. A second gives a finite-difference test in the degrees alone. A pair of 13-vertex triangulations shows why simultaneous affine inequalities in the sorted degrees cannot suffice. Their degree sequences have a graphic midpoint with no planar realization.
+Can a given list be realized by a simple planar graph? We give two exact criteria, prove strong NP-completeness by a linear-size reduction and, when possible, construct a realization in $O(L)+2^{O(\sqrt n)}$ time for an $L$-bit input of length $n$. The reduction also gives a rank lower bound for the arithmetic criterion.
 
-Recognition is strongly NP-complete even for graphic sequences of length $n$ with minimum degree at least three and sum $6n-12$. A deterministic algorithm constructs a realization when one exists in $O(L)+2^{O(\sqrt{n})}$ time on an $L$-bit input. For positive graphic sequences with $\ell$ ones, the paper classifies every exception at the first two even sums beyond the sparse bound of Bar-Noy et al. At the first of these sums, $4n-2-2\ell$, the sole exception is $(4,4,4,4,4,2)$.
+[Preprint record](https://arxiv.org/abs/2611.32060) · [Lean theorem index](characterization-and-complexity/lean/) · [Verification](characterization-and-complexity/verification/)
 
-[Preprint on arXiv](https://arxiv.org/abs/2611.32060) · [Lean proofs by theorem](characterization-and-complexity/lean/) · [Computational checks](characterization-and-complexity/verification/)
+## [Planar realizations of degree sequences at the sparse boundary and beyond](sparse-boundaries-and-beyond/)
+
+How many twos must be appended to obtain a simple planar realization of a graphic list? For length $p\ge4$, minimum degree at least three and sum $6p-12$, the largest minimum is $\lfloor(p-4)/2\rfloor$, except at $p=7$, where it is two. We classify every maximizer, prove stability and give an optimal deterministic one-pass space bound in the sparse range.
+
+[All orders](sparse-boundaries-and-beyond/equality/lean/AllOrders.lean) · [Direct proof from order 70](sparse-boundaries-and-beyond/equality/lean/Direct.lean) · [Verification](sparse-boundaries-and-beyond/#reproduction)
+
+The two papers develop different questions from [arXiv:2611.32060v2](https://arxiv.org/abs/2611.32060v2). The [combined version's proof index and checks](https://github.com/Myyura/math/tree/5c4c065bdb78477948b1d393f894eed2cc6b5653/potentially-planar-degree-sequences/characterization-and-complexity) retain its original numbering.
 
 ## [Smallest Three-Connected Disk-Fullerenes of Prescribed Boundary Length](smallest-three-connected-disk-fullerenes/)
 

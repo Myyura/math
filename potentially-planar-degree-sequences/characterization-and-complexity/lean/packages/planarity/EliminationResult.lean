@@ -30,7 +30,7 @@ def BaseValid (I : Prescription) : Prop := TableValid I.degrees ∧ I.edges.leng
 
 private theorem base_valid (I : Prescription) (h : BaseValid I) : TableValid I.degrees := h.1
 private abbrev edge_bounds (I : Prescription) := I.increasing
-private theorem marker_capacity (I : Prescription) (v : BaseValid I) :
+theorem marker_capacity (I : Prescription) (v : BaseValid I) :
     I.edges.length ≤ 2*fullOrder I.degrees.length-4 := by
   have := v.2
   unfold fullOrder
@@ -217,8 +217,9 @@ theorem output_valid (I : Prescription) (hv : BaseValid I) : TableValid (output 
   have h := ready_fold I (tests I) (prepared I) (ready_prepared I hv) (fun _ h => h)
   simpa only [output,allLayers,List.foldl_append,List.foldl_cons,List.foldl_nil,prepared] using h.valid
 
-theorem compilation_run (I : Prescription) (hv : BaseValid I) :
-    Run ⟨degrees I,0⟩ (allLayers I) ((allLayers I).foldl layer ⟨degrees I,0⟩) := by
+/-- The matching compiler keeps only the two full-side tests per colour. -/
+theorem run_subset (I : Prescription) (hv : BaseValid I) (ts : List Test) (sub : ts ⊆ tests I) :
+    Run ⟨degrees I,0⟩ (full :: full :: full :: ts) ((full :: full :: full :: ts).foldl layer ⟨degrees I,0⟩) := by
   have loop (qs : List Test) (sub : qs ⊆ tests I) (T : Table) (r : Ready I T) :
       Run T qs (qs.foldl layer T) := by
     induction qs generalizing T with
@@ -234,12 +235,20 @@ theorem compilation_run (I : Prescription) (hv : BaseValid I) :
   let T : Table := ⟨degrees I,0⟩
   let A := layer T full
   let B := layer A full
-  have pre := loop (tests I) (fun _ h => h) (prepared I) (ready_prepared I hv)
+  have pre := loop ts sub (prepared I) (ready_prepared I hv)
   have hB := f (T := B) (valid_full A (valid_full T v)) pre
   have hA := f (T := A) (valid_full T v) hB
   simpa only [T,A,B,prepared,allLayers,List.foldl_append,List.foldl_cons,List.foldl_nil,List.cons_append,List.nil_append] using f (T := T) v hA
 
-private theorem face_edges {xs : List Nat} (A : Model xs) {i j k} (f : A.triangle i j k) :
+theorem compilation_run (I : Prescription) (hv : BaseValid I) :
+    Run ⟨degrees I,0⟩ (allLayers I) ((allLayers I).foldl layer ⟨degrees I,0⟩) :=
+  run_subset I hv _ (fun _ h => h)
+
+theorem valid_subset (I : Prescription) (hv : BaseValid I) (ts : List Test) (sub : ts ⊆ tests I) :
+    TableValid ((full :: full :: full :: ts).foldl layer ⟨degrees I,0⟩).degrees :=
+  (ready_fold I ts (prepared I) (ready_prepared I hv) sub).valid
+
+theorem face_edges {xs : List Nat} (A : Model xs) {i j k} (f : A.triangle i j k) :
     A.edge i j ∧ A.edge i k ∧ A.edge j k := by
   obtain ⟨a,b,c,ha,hb,hc,g⟩ := f
   exact ⟨⟨a,b,ha,hb,c,g⟩, ⟨a,c,ha,hc,b,A.map.flip (A.map.rot (A.map.rot g))⟩,
@@ -250,9 +259,9 @@ theorem test_group (I : Prescription) {t : Test} (h : t ∈ tests I) (a : Mark) 
   obtain ⟨c,_,ht⟩ := List.mem_flatMap.mp h
   exact (in_class I ((class_sublist ht).subset ha)).1
 
-private def limit (I : Prescription) := fullOrder (degrees I).length+(edges I).length
+def limit (I : Prescription) := fullOrder (degrees I).length+(edges I).length
 
-private theorem original_bound (I : Prescription) : (degrees I).length ≤ limit I := by
+theorem original_bound (I : Prescription) : (degrees I).length ≤ limit I := by
   simp only [limit,fullOrder]
   omega
 
@@ -321,7 +330,7 @@ private theorem edge_symm {xs : List Nat} (A : Model xs) {i j} : A.edge i j → 
   rintro ⟨a,b,ha,hb,c,f⟩
   exact ⟨b,a,hb,ha,c,A.map.flip f⟩
 
-private theorem edge_of_corners {xs : List Nat} (A : Model xs) {a b c i j : Nat}
+theorem edge_of_corners {xs : List Nat} (A : Model xs) {a b c i j : Nat}
     (f : A.triangle a b c) (h : i = a ∨ i = b ∨ i = c) (k : j = a ∨ j = b ∨ j = c)
     (ij : i ≠ j) : A.edge i j := by
   obtain ⟨ab,ac,bc⟩ := face_edges A f
@@ -544,20 +553,28 @@ private theorem name_markers (P : {V : Type} → Map V → Prop)
   · exact ⟨.inr (marker i),.inl (.inl (y i)),key,(ly i).trans (congrArg Edge.right idEdge.symm),
       (neighbors i (y i)).mpr (Or.inr rfl)⟩
 
+theorem encode_subset (P : {V : Type} → Map V → Prop)
+    (lift : ∀ {V : Type} (M : Map V) (fill : Choice V), P M → P (stack M fill))
+    (I : Prescription) (valid : BaseValid I) (R : Model (degrees I))
+    (ts : List Test) (sub : ts ⊆ tests I)
+    (previous : P R.map) (pres : ∀ e ∈ edges I, R.edge e.left e.right) :
+    ∃ N : Model ((full :: full :: full :: ts).foldl layer ⟨degrees I,0⟩).degrees, P N.map := by
+  let T0 : Table := ⟨degrees I,0⟩
+  let T2 := layer (layer T0 full) full
+  obtain ⟨M,hp,h⟩ := name_markers P lift I T0 rfl R previous (base_valid I valid) pres
+  let Z := (full :: full :: full :: ts).foldl layer T0
+  have program := run_subset I valid ts sub
+  change Run T0 (full :: full :: full :: ts) Z at program
+  have cut {A : Table} {t ts Z} (run : Run A (t::ts) Z) : Run (layer A t) ts Z := by cases run; assumption
+  have remaining : Run T2 (full :: ts) Z := cut (cut program)
+  exact finish P lift I M hp (allFaces M) h remaining sub
+
 theorem encode_preserving (P : {V : Type} → Map V → Prop)
     (lift : ∀ {V : Type} (M : Map V) (fill : Choice V), P M → P (stack M fill))
     (I : Prescription) (valid : BaseValid I) (R : Model (degrees I))
     (previous : P R.map) (pres : ∀ e ∈ edges I, R.edge e.left e.right) :
-    ∃ N : Model (output I), P N.map := by
-  let T0 : Table := ⟨degrees I,0⟩
-  let T2 := layer (layer T0 full) full
-  obtain ⟨M,hp,h⟩ := name_markers P lift I T0 rfl R previous (base_valid I valid) pres
-  let Z := (allLayers I).foldl layer T0
-  have program := compilation_run I valid
-  change Run T0 (full :: full :: full :: tests I) Z at program
-  have cut {A : Table} {t ts Z} (run : Run A (t::ts) Z) : Run (layer A t) ts Z := by cases run; assumption
-  have remaining : Run T2 (full :: tests I) Z := cut (cut program)
-  exact finish P lift I M hp (allFaces M) h remaining (fun _ h => h)
+    ∃ N : Model (output I), P N.map :=
+  encode_subset P lift I valid R _ (fun _ h => h) previous pres
 
 theorem encode_prescribed (I : Prescription) (valid : BaseValid I) (R : Model (degrees I))
     (pres : ∀ e ∈ edges I, R.edge e.left e.right) : Nonempty (Model (output I)) := by
@@ -815,7 +832,7 @@ theorem planaric_iff (I : Prescription) (valid : BaseValid I) :
 
 /-! ## Explicit list size and the boundary cases -/
 
-private theorem order_bound (qs : List Test) (T : Table) :
+theorem order_bound (qs : List Test) (T : Table) :
     (qs.foldl layer T).degrees.length ≤ T.degrees.length * 3^qs.length := by
   induction qs generalizing T with
   | nil => simp

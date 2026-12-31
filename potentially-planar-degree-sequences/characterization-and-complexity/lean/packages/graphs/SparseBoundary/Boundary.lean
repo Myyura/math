@@ -17,7 +17,7 @@ def Core (h : List Nat) : Prop :=
 
 def lowerException : List Nat := [4,4,4,4,4,2]
 
-/-- The four alternatives of Theorem 3.3, for a normalized profile. -/
+/-- The four alternatives of Theorem 2, for a normalized profile. -/
 def UpperForbidden (h : List Nat) (t l : Nat) : Prop :=
   h.length = 5 ∨
   (∃ a b c, 4 ≤ c ∧ h = [a,b,c,3,3,3]) ∨
@@ -51,7 +51,7 @@ theorem lower_exception_verified {d : List Nat} (hp : d.Perm lowerException) :
 theorem lower_necessary {d : List Nat} (hp : Planaric d) : ¬ d.Perm lowerException :=
   fun he => (lower_exception_verified he).2.2 hp
 
-/-- The complete obstruction direction of Theorem 3.3. This stronger version
+/-- The complete obstruction direction of Theorem 2. This stronger version
     does not need graphicness or a lower bound on the entries of h. -/
 theorem upper_obstructions_nonplanar {d h : List Nat} {t l : Nat}
     (hp : d.Perm (profile h t l)) (sum : d.sum + 2*l = 4*d.length)

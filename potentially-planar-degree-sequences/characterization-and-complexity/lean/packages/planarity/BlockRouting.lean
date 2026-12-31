@@ -19,8 +19,13 @@ structure Routes (A : Colored n) (H : Colored m) (c : Nat) where
 private theorem witness (A : Colored n) (b : Fin (blocks A).length) :
     ∃i,row A i=(blocks A).get b := ((block_mem A _).mp (List.get_mem ..)).2
 
-theorem model (A : Colored n) (H : Colored m) (P : Routes A H c) :
-    Nonempty (MinorWidth.Model (graph A) H (c+1)) := by
+/-- Expose the pieces as well as the load. This lets a decoder compute
+the pieces from the marked drawing without a choice of representatives. -/
+theorem model_spec (A : Colored n) (H : Colored m) (P : Routes A H c) :
+    ∃ M : MinorWidth.Model (graph A) H (c+1),
+      (∀ i, M.pieces (finSumFinEquiv (.inl i)) = {P.site i}) ∧
+      (∀ b, ∃ i, row A i=(blocks A).get b ∧
+         ∀ x, x ∈ M.pieces (finSumFinEquiv (.inr b)) ↔ Walk P.link (P.site i) x) := by
   classical
   let pick (b : Fin (blocks A).length) := (witness A b).choose
   have picked (b) : row A (pick b)=(blocks A).get b := (witness A b).choose_spec
@@ -38,7 +43,7 @@ theorem model (A : Colored n) (H : Colored m) (P : Routes A H c) :
       fun h => ⟨used b,h.2.1,hit.trans h.2.2⟩⟩
   let bag : Node A → Finset (Fin m) := Sum.elim (fun i => {P.site i}) region
   let pos := (@finSumFinEquiv n (blocks A).length).symm
-  refine ⟨⟨fun v => bag (pos v),?_,?_,?_,?_⟩⟩
+  refine ⟨⟨fun v => bag (pos v),?_,?_,?_,?_⟩,?_,?_⟩
   · intro v
     cases eq : pos v with
     | inl i => exact Finset.singleton_nonempty _
@@ -97,5 +102,21 @@ theorem model (A : Colored n) (H : Colored m) (P : Routes A H c) :
       | inl v => exact Finset.inl_mem_disjSum.mpr (mem_filter.mpr ⟨mem_univ _,(mem_singleton.mp hb).symm⟩)
       | inr b => exact Finset.inr_mem_disjSum.mpr (mem_filter.mpr ⟨mem_univ _,hb⟩)
     exact (card_le_card sub).trans (by simpa using Nat.add_le_add (P.load x) one)
+
+  · intro i
+    change bag (pos (pos.symm (.inl i))) = _
+    rw [Equiv.apply_symm_apply]
+    rfl
+  · intro b
+    refine ⟨pick b,picked b,fun x => ?_⟩
+    change x ∈ bag (pos (pos.symm (.inr b))) ↔ _
+    rw [Equiv.apply_symm_apply]
+    change x ∈ region b ↔ _
+    simp [region]
+
+theorem model (A : Colored n) (H : Colored m) (P : Routes A H c) :
+    Nonempty (MinorWidth.Model (graph A) H (c+1)) := by
+  obtain ⟨M,_⟩ := model_spec A H P
+  exact ⟨M⟩
 
 end Recognition.BlockRouting

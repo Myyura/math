@@ -1,0 +1,63 @@
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Build completed successfully (2327 jobs).
+Section 4.1 five-vertex example passed all 14 checks.
+'Recognition.RowRecognition.trace_planaric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RowRecognition.interval_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.BoundaryOrders.Steps.trace' depends on axioms: [propext]
+'Recognition.BoundaryOrders.reachable' depends on axioms: [propext, Quot.sound]
+'Recognition.BoundaryOrders.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.BoundaryOrders.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.BoundaryOrders.exponential_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.MidpointResult.middle_nonplanaric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.MidpointResult.no_affine_characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.BoundaryCosts.field_round_trip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.BoundaryCosts.literal_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.BoundaryCosts.prefix_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.CompactBoundary.record_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.CompactBoundary.compact_catalogue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.PartitionOutputs.Growth.planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.PartitionOutputs.grow' depends on axioms: [propext, Quot.sound]
+'Recognition.PartitionOutputs.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.PartitionOutputs.row_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.PartitionOutputs.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.PartitionOutputs.enumerated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RingOrder.sweep_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RingOrder.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RingOrder.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RingOrder.two_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RingOrder.active_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RingOrder.counter_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RingOrder.ring_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.TriangleOrder.mixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.SeamOrder.mixed_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.SeamOrder.mixed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.SeamOrder.mixed_occurrences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DiskOrderCosts.ring_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DiskOrderCosts.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DiskOrderCosts.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.SeamOrder.at_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.SeamOrder.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.SeamOrder.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.SeamExamples.cycle_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.SeamExamples.triangle_fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.SeamExamples.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.SeamExamples.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.EliminationResult.encode_extends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.EliminationResult.decode_induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.EliminationResult.encode_stacked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.EliminationResult.compile_polynomial' depends on axioms: [propext, Quot.sound]
+replaying SeamOrder
+replaying TriangleOrder
+replaying RingOrder
+replaying EliminationResult
+replaying CompactBoundaryMarks
+replaying MidpointResult
+replaying RowRecognition
+replaying SeamExamples
+replaying DiskOrderCosts
+replaying PartitionOutputs
+replaying BoundaryCosts
+replaying BoundaryOrders
+'PlanarDegreeSequences.FixedBudget.budget_flow' depends on axioms: [propext, Quot.sound]
+replaying PlanarDegreeSequences.BudgetFlow
+Checked 46 declarations. Kernel replay succeeded for 13 distinct modules.

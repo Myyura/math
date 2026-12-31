@@ -1,4 +1,4 @@
-import ElementaryRun
+import DirectResult
 
 /-! Two-pass recognition on the actual tagged-bit degree encoding. Bounded
 decoding prevents the construction of huge binary integers on a no-instance.
@@ -144,7 +144,7 @@ theorem degrees_fit (yes : Planaric ds) : ∀x∈ds,x≤ds.length := by
 specifies its order even at the external bit-string interface. -/
 def find (bs : List Bool) : Option ((ds : List Nat) × Graph ds.length) :=
   match parse bs with
-  | some (a::as) => (ElementaryRun.find (a::as)).map (fun g => ⟨a::as,g⟩)
+  | some (a::as) => (DirectResult.find (a::as)).map (fun g => ⟨a::as,g⟩)
   | _ => none
 
 theorem find_iff (sep : SeparatorInput.WeightedPlanarSeparator) (bs : List Bool) :
@@ -160,7 +160,7 @@ theorem find_iff (sep : SeparatorInput.WeightedPlanarSeparator) (bs : List Bool)
     cases ds with
     | nil => simp [find,hp,Wire.degreeLanguage,raw]
     | cons a as =>
-      simp [find,hp,Wire.degreeLanguage,raw,ElementaryRun.find_iff sep]
+      simp [find,hp,Wire.degreeLanguage,raw,DirectResult.find_iff sep]
 
 theorem find_sound {bs ds} {G : Graph ds.length} (hit : find bs=some ⟨ds,G⟩) :
     Wire.readDegrees bs=some ds ∧ ds≠[] ∧ G.Planar ∧ G.Realizes ds := by
@@ -170,12 +170,12 @@ theorem find_sound {bs ds} {G : Graph ds.length} (hit : find bs=some ⟨ds,G⟩)
     cases xs with
     | nil => simp [find,eq] at hit
     | cons a as =>
-      cases h : ElementaryRun.find (a::as) with
+      cases h : DirectResult.find (a::as) with
       | none => simp [find,eq,h] at hit
       | some H =>
         simp only [find,eq,h,Option.map_some,Option.some.injEq] at hit
         cases hit
-        exact ⟨((parse_exact ..).mp eq).1,by simp,ElementaryRun.find_sound _ _ h⟩
+        exact ⟨((parse_exact ..).mp eq).1,by simp,DirectResult.find_sound _ _ h⟩
 
 /-- Sorted endpoints give one explicit pair for every edge of the output. -/
 def edges (G : Graph n) : List (Fin n × Fin n) :=

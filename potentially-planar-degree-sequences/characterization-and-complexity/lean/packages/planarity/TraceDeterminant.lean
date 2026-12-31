@@ -57,6 +57,12 @@ private def graphChoices (n : Nat) : (Pair n → Bool) ≃ SimpleGraph (Fin n) w
     apply le_antisymm <;> rw [le_selected] <;> intro e h <;>
       simpa [fromChoices_selected] using h
 
+/-- Edge selections index all simple graphs on the given vertex set. -/
+theorem selection_bijection (n : Nat) :
+    ∃ φ : (Pair n → Bool) ≃ SimpleGraph (Fin n),
+      ∀ a e, selected (φ a) e ↔ a e = true :=
+  ⟨graphChoices n,fromChoices_selected⟩
+
 private def asGraphEdge {n : Nat} (G : SimpleGraph (Fin n)) :
     {e : Pair n // selected G e} ≃ TraceEdgeLabels.Edge G where
   toFun e := ⟨e.val.val,e.val.property,e.property⟩

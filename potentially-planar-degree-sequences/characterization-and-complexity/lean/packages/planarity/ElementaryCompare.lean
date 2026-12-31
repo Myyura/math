@@ -31,7 +31,7 @@ theorem order_layout {A : Colored k} (hit : LayoutSearch.ordered A w=some xs) :
   obtain ⟨p,eq,h⟩ := narrow_of_order hit
   exact eq ▸ ⟨LayoutSearch.layout A p h⟩
 
-private theorem relabel_iff (A : Colored k) (p : Equiv.Perm (Fin k)) (B : Colored l) :
+theorem relabel_iff (A : Colored k) (p : Equiv.Perm (Fin k)) (B : Colored l) :
     StateIso.Iso (relabel A p) B ↔ StateIso.Iso A B := by
   constructor
   · rintro ⟨f,c,e⟩

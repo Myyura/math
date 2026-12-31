@@ -9,7 +9,7 @@ namespace Recognition.ShadowRoutes
 open PlanarDegrees.Frontier PlanarDegrees.FrontierStep Overlay OverlayMinor OverlayRead OverlayCoverage
 open QuotientDP BoundaryState StateIso Finset BlockRouting
 
-private inductive Strand {P : Type} (sp : List (Edge × P)) : Overlay.Node P → Overlay.Node P → Prop
+inductive Strand {P : Type} (sp : List (Edge × P)) : Overlay.Node P → Overlay.Node P → Prop
   | toCentre {e p} : (e,p)∈sp → Strand sp (.point e) (.centre p)
   | toPoint {e p} : (e,p)∈sp → Strand sp (.centre p) (.point e)
 
@@ -58,7 +58,7 @@ private theorem stay {fs s} {x y : Overlay.Node (Patch fs (retained s))}
   | toCentre sp => exact OverlayRead.centre_mem ⟨_,sp⟩
   | toPoint sp => apply OverlayRead.pin_in; simp [spokes,contacts,List.mem_flatMap] at sp;grind
 
-private def link (E : Fin h ≃ Nodes fs s) (i j : Fin h) :=
+def link (E : Fin h ≃ Nodes fs s) (i j : Fin h) :=
   Strand (spokes fs (retained s)) (E i).val (E j).val
 
 private theorem tract (E : Fin h ≃ Nodes fs s) (i j : Fin h) :
@@ -78,7 +78,7 @@ private theorem tract (E : Fin h ≃ Nodes fs s) (i j : Fin h) :
       exact ⟨mem,ih.2.step (by change Strand _ (E (pick x)).val (E (pick y)).val; rwa [inSet ih.1,inSet mem])⟩
   simpa only [atNode] using (lift path).2
 
-private theorem site_side {t : State n} (M : BoundaryState.Model fs s t) (e : Side n)
+theorem site_side {t : State n} (M : BoundaryState.Model fs s t) (e : Side n)
     (present : StateIncidence.hasSide t e=true) : has (retained s) e.1.val e.2.val := by
   have grow {es : List Edge} (sub : es⊆retained s) : has es e.1.val e.2.val → has (retained s) e.1.val e.2.val :=
     fun ⟨d,m,p⟩ => ⟨d,sub m,p⟩
@@ -92,7 +92,7 @@ private theorem site_side {t : State n} (M : BoundaryState.Model fs s t) (e : Si
   · obtain ⟨d,_,f,fm,_,fh,_⟩ := (M.blocks ..).mp p
     exact ⟨f,pending_sub s fm,fh⟩
 
-private theorem site_vertex {t : State n} (M : BoundaryState.Model fs s t) (x : Fin n)
+theorem site_vertex {t : State n} (M : BoundaryState.Model fs s t) (x : Fin n)
     (present : StateIncidence.hasVertex t x=true) : live s x.val=true := by
   simp only [StateIncidence.hasVertex,Bool.or_eq_true,bne_iff_ne,decide_eq_true_eq] at present
   rcases present with red|⟨e,inside,hit⟩
@@ -196,7 +196,7 @@ private theorem pin_unique {t : State n} (M : BoundaryState.Model fs s t) (i j :
 
 private def enabled {t : State n} (i : Base t) := ∃p,item t i=.inr p ∧ t.pending p=true
 
-private theorem same_at {t : State n} (M : BoundaryState.Model fs s t) (ok : replay (fs.flatMap Face.sides)=some s)
+theorem same_at {t : State n} (M : BoundaryState.Model fs s t) (ok : replay (fs.flatMap Face.sides)=some s)
     (E : Fin h ≃ Nodes fs s) {p q : Side n} {e f : Edge} (rp : ends e p.1.val p.2.val) (rq : ends f q.1.val q.2.val)
     {u v : Fin h} (pt : (E u).val=.point e) (qt : (E v).val=.point f) :
     t.blocks p q=true ↔ t.pending p=true ∧ t.pending q=true ∧ Walk (link E) u v := by
@@ -264,7 +264,7 @@ theorem congestion_three {t : State n} (M : BoundaryState.Model fs s t) (ok : re
   exact BlockRouting.model _ _ P
 
 
-private theorem model_order {A : Colored n} {H : Colored m} {c} (M : MinorWidth.Model A H c) : n≤c*m := by
+theorem model_order {A : Colored n} {H : Colored m} {c} (M : MinorWidth.Model A H c) : n≤c*m := by
   classical
   let pick (i) := (M.nonempty i).choose
   have inside (i) : pick i∈M.pieces i := (M.nonempty i).choose_spec
@@ -274,7 +274,7 @@ private theorem model_order {A : Colored n} {H : Colored m} {c} (M : MinorWidth.
         fun i hi => mem_filter.mpr ⟨mem_univ _,(mem_filter.mp hi).2 ▸ inside i⟩)).trans (M.load x))
   simpa using count
 
-private theorem sorted_host {fs s} (E : Fin h ≃ Nodes fs s) (sep : SeparatorInput.WeightedPlanarSeparator)
+theorem sorted_host {fs s} (E : Fin h ≃ Nodes fs s) (sep : SeparatorInput.WeightedPlanarSeparator)
     (planar : LeanPool.K5MinorFreeChoosability.IsPlanar (shadow fs s)) :
     Outline.Separators (List.range h) (MinorWidth.adjacency (host fs s E)) (fun _ => 1) := by
   classical

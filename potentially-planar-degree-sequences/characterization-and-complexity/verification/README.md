@@ -1,32 +1,51 @@
-# Verification and computational checks
+# Verifying the recognition paper
 
-Run the commands below from this directory. The [Lean project](../lean/README.md) includes the theorem index and build instructions.
+Use Lean 4.34.1 via elan, Git, Python 3.10 or later and a Unix-like shell. Run these commands from the paper directory, `characterization-and-complexity`. Lake pins mathlib and the other external dependencies. The first run needs network access unless they are cached.
 
-## Check the Lean proofs
+~~~sh
+shasum -a 256 -c SHA256SUMS
+(cd lean/packages/planarity && lake exe cache get)
+(cd lean && lake exe cache get)
+python3 -E -B verification/scripts/check_recognition.py --full
+~~~
 
-```sh
-sh verify.sh
-```
+On Linux, `sha256sum -c SHA256SUMS` also works. Omit `--full` to run the smaller set of additional checks. The full command builds the selected modules, checks the declarations and their axiom dependencies and runs Lean's kernel checker. See the [theorem index and hypotheses](../lean/) for the precise scope.
 
-The script builds the pinned project, checks the principal declarations and their axioms, and replays the recognition and budget modules with Lean's kernel checker. It checks all local imports of the graph library and writes the graph replay log to `../lean/.lake/kernel-primary.log`. The replay requires Python 3.9 or later. [Kernel replay options](REPLAY.md) · [Sparse classification audit](STATUS.md)
+The results directory contains the [additional checks](results/recognition-additions.txt), [revised results](results/recognition-results.txt), [algorithm and Figure 8](results/recognition-algorithm.txt) and [finite disk tests](results/recognition-disks.txt).
 
-To check the source files, lockfiles, licenses, verification programs and input data against the [SHA-256 manifest](lean-sources.sha256), run the following from this directory.
+## Independent checks
 
-```sh
-(cd .. && shasum -a 256 -c verification/lean-sources.sha256)
-```
+Run these from the same paper directory.
 
-On Linux, `sha256sum -c` is equivalent.
+~~~sh
+python3 -E -B verification/scripts/interval_degree_balances.py --atlas
+python3 -E -B verification/scripts/ppds_matching19_audit.py
+python3 -E -B verification/scripts/ppds_disk_audit.py
+~~~
 
-## Computational checks
+The interval test compares degree multisets through seven vertices with the bundled atlas. The matching test checks the histograms and the packing instances behind the rank construction. The disk test checks the finite gluing examples.
 
-The sparse check searches for a planar realization of each positive graphic degree multiset in the two ranges through ten vertices. It needs Python and NetworkX. The interval test uses the bundled graph-atlas data through seven vertices. An independent check of the two equality layers enumerates spanning subgraphs of triangulations using a C++17 compiler. It and the midpoint census require a [plantri executable](https://users.cecs.anu.edu.au/~bdm/plantri/).
+To reproduce the census in Section 2.2, supply a [plantri](https://users.cecs.anu.edu.au/~bdm/plantri/) executable. The supplementary proof of the one-two repair in Section 5.2 is [MidpointRepair](../lean/PlanarDegreeSequences/MidpointRepair.lean).
 
-```sh
-python3 check_sequences.py --max-order 10
-python3 scripts/interval_degree_balances.py --atlas
-python3 scripts/midpoint_census.py --plantri /path/to/plantri
-python3 scripts/sparse_subgraphs.py --plantri /path/to/plantri
-```
+~~~sh
+python3 -E -B verification/scripts/midpoint_census.py --plantri /path/to/plantri
+(cd lean && lake build PlanarDegreeSequences.MidpointRepair)
+~~~
 
-The sparse search finds one obstruction among 3,290 lists below the upper layer and 200 among 1,066 on it. On the two equality layers the spanning-subgraph check examines 1,968 positive graphic degree multisets through ten vertices and finds 201 obstructions. The midpoint search finds no missing integer midpoint of two triangulation degree lists on four through twelve vertices. At thirteen vertices it finds five missing midpoints among 947 distinct profiles of 49,566 triangulations. [Verification scripts](scripts/)
+## Matching the arXiv attachment
+
+The attachment's Lean files are preserved byte for byte here. Use this mapping for paths in its comments. Lake manifests and Python launchers use the repository paths.
+
+| Attachment, relative to the two supporting directories | Repository |
+| --- | --- |
+| recognition, lean-revision | [lean](../lean/) |
+| recognition, lean-wagner | [lean/packages/planarity](../lean/packages/planarity/) |
+| recognition, lean | [lean/packages/recognition](../lean/packages/recognition/) |
+| recognition, verification | [verification](./) |
+| sparse, lean and lean-eg | [graphs](../lean/packages/graphs/) and [sparse](../lean/packages/sparse/) |
+
+The sparse dependency here uses only the modules needed by the recognition project. The [extremal paper](../../sparse-boundaries-and-beyond/) has a separate Lake project.
+
+## Earlier checks
+
+The [combined v2 archive](https://github.com/Myyura/math/tree/5c4c065bdb78477948b1d393f894eed2cc6b5653/potentially-planar-degree-sequences/characterization-and-complexity/verification) preserves the previous audits and logs. The earlier standalone Python checks remain in this directory. Use the commands above for this paper. In particular, the nineteen-round construction is checked by [ppds_matching19_audit.py](scripts/ppds_matching19_audit.py).

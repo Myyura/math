@@ -1,7 +1,7 @@
 import PlanarDegreeSequences.FixedVerifier
 import PlanarDegreeSequences.FixedGraphic
 import PlanarDegreeSequences.FixedLabels
-import UnaryHardness
+import RevisionCost
 
 /-! An explicit unary-output reduction from bit-string SAT. The meter uses
 the source compiler's charged list model. Later degree arithmetic and
@@ -9,39 +9,25 @@ table lookups are charged conservatively even for unary integers. -/
 namespace PlanarDegreeSequences.FixedCost
 open Recognition SparseBoundary FixedBudget Polynomial
 
-/-- The binary SAT compiler and the checked decoder share the local result. -/
+/-- Read the actual nineteen-round table before serialization. -/
 def source (input : List Bool) : List Nat × Nat :=
-  let b := SATCost.run input
-  let parsed := WireSearch.decode b.1
-  (parsed.1.getD [], b.2+parsed.2+1)
+  let t := RevisionCost.table input
+  (t.value,t.work)
 
 theorem source_spec (input : List Bool) :
     Reduction.TableValid (source input).1 ∧ Graphic (source input).1 ∧
     (SATBridge.SATLanguage input ↔ Planaric (source input).1) ∧
-    (source input).1.length ≤ (SATBridge.satWire input).length := by
-  obtain ⟨d,raw,valid,connected,iff,_⟩ := HardnessResult.restricted input
-  have read := (WireSearch.parse_exact ..).mpr ⟨raw,fun _ h => (valid.2.2 _ h).2.le⟩
-  have v : (source input).1=d := by simp only [source,(WireSearch.decode_work _).1,SATCost.run_value,read];rfl
+    (Planaric (source input).1 → HasStackedRealization (source input).1) := by
+  obtain ⟨valid,connected,iff,stacked⟩ := RevisionCost.table_spec input
   obtain ⟨G,hr,_⟩ := connected.2
-  rw [v]
-  exact ⟨valid,⟨G,hr⟩,iff,WireSearch.arity_eq _ raw ▸ (WireSearch.count_tags _).2.2⟩
+  exact ⟨valid,⟨G,hr⟩,iff,stacked⟩
 
 theorem source_polynomial : ∃ P : Polynomial Nat, ∀ s : List Bool,
     (source s).1.length+(source s).2+1 ≤ P.eval s.length := by
-  obtain ⟨a,i,bin⟩ := SATCost.run_work
-  obtain ⟨b,j,out⟩ := SATBridge.sat_output_polynomial
-  let Z := (X : Polynomial Nat)
-  let B := 13*(3^57*(5*(12+C b*(4*Z+2)^j)+6)^73+6)
-  refine ⟨C a*(Z+1)^i+7*B+4,fun s => ?_⟩
-  have n := (source_spec s).2.2.2
-  have work := (WireSearch.decode_work (SATCost.run s).1).2
-  rw [SATCost.run_value] at work
-  have old := bin s
-  have len := out s
-  change (source s).1.length+((SATCost.run s).2+(WireSearch.decode (SATCost.run s).1).2+1)+1 ≤ _
-  rw [SATCost.run_value]
-  simp [B,Z]
-  omega
+  obtain ⟨N,T,bound⟩ := RevisionCost.table_work
+  refine ⟨N+T+1,fun s => ?_⟩
+  rw [Polynomial.eval_add,Polynomial.eval_add,Polynomial.eval_one]
+  exact Nat.add_le_add_right (Nat.add_le_add (bound s).1 (bound s).2) _
 
 private def doubleRows : List Nat → List Nat × Nat
   | [] => ([],1)

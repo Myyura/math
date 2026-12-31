@@ -1,0 +1,47 @@
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+$ lake build AtlasEG BoundaryCorollaries BoundaryEG BudgetLower FullBoundary HalfBound LeanPool PlanarDegreeSequences SparseInterior StreamLower StreamUpper
+⚠ [1350/1585] Replayed SparseBoundary.Remaining
+warning: SparseBoundary/Remaining.lean:25:23: This simp argument is unused:
+  List.countP_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [universals, List.countP_replicate, Nat.le_add_right_of_le (by decide : 3 ≤ 5),
+    Nat.le_add_right_of_le (by decide : 3 ≤ 6)] at large
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SparseBoundary/Remaining.lean:30:41: This simp argument is unused:
+  List.countP_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at large
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [1356/1585] Replayed SparseInterior
+warning: SparseInterior.lean:42:63: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: SparseInterior.lean:81:16: This simp argument is unused:
+  List.sum_replicate_nat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [profile] at parity bound eq
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: SparseInterior.lean:104:26: This simp argument is unused:
+  List.sum_replicate_nat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [profile]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [1374/1585] Replayed SparseBoundary.FourSingleton
+warning: SparseBoundary/FourSingleton.lean:33:43: This simp argument is unused:
+  Fin.succ_ne_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [es, increments, pairRow, eq, Y]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [1491/1585] Replayed HalfBound.ChainPatch
+info: HalfBound/ChainPatch.lean:151:0: 'HalfBound.Strict.chain_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1585 jobs).

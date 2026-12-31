@@ -84,10 +84,10 @@ theorem large_exact_verified : LargeExact := by
   intro x hx
   exact graphic_degree_lt hg x hx
 
-/-- Theorem 3.2, with no residual numerical or graph-theoretic hypotheses. -/
+/-- Theorem 1, with no residual numerical or graph-theoretic hypotheses. -/
 theorem first_boundary : FirstBoundaryStatement := lower_from_large large_exact_verified
 
-/-- Theorem 3.3, with no residual numerical or graph-theoretic hypotheses. -/
+/-- Theorem 2, with no residual numerical or graph-theoretic hypotheses. -/
 theorem second_boundary : SecondBoundaryStatement := upper_from_large large_exact_verified
 
 /-- The upper classification in terms of the unordered input alone. -/

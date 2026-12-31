@@ -1,0 +1,12 @@
+b=5  n=62  j=5  I_2  checks=40
+b=7  n=114  j=5  I_4  checks=224
+b=9  n=182  j=6  I_10  checks=1800
+b=11  n=266  j=6  I_26  checks=14872
+b=3  n=127  j=14  I_2  checks=24
+b=3  n=883  j=23  I_9  checks=486
+b=3  n=951  j=31  I_8  checks=384
+b=3  n=1323  j=22  I_16  checks=1536
+b=3  n=623  j=15  I_6  checks=216
+b=3  n=747  j=15  I_7  checks=294
+b=3  n=871  j=14  I_8  checks=384
+b=3  n=995  j=14  I_9  checks=486

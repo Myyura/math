@@ -1,0 +1,268 @@
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Build completed successfully (1582 jobs).
+Order8.txt bytes 226 sha256 fe58d8702262a8b1df22b89b6922115586f2a9dfe8608b95f38e5197df6c5137
+'HalfBound.StackCert.exact_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Order8 3.2s
+Order9.txt bytes 663 sha256 f2ef48092f348555eda110c2f25bce77449363450e57d31507db883946af3d3d
+'HalfBound.StackCert.exact_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Order9 18.5s
+Order10.txt bytes 1851 sha256 c95cb04327cc21994fe1cd2201fb75167b5603e2045f086e8b556adab61a27f4
+'HalfBound.StackCert.exact_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_10._native.native_decide.ax_1_1]
+PASS Order10 1.3s
+Order11.txt bytes 4548 sha256 6322d49cd7bbdf4897584ff15cd9b279aaa79e660bb946b560ebc76b2d0a0985
+'HalfBound.StackCert.exact_11' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_11._native.native_decide.ax_1_1]
+PASS Order11 1.3s
+Order12.txt bytes 10986 sha256 c2ceccb5d819c5acafd98415e86fd146700d70e89675dac8fc5b8d9c221a9689
+'HalfBound.StackCert.exact_12' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_12._native.native_decide.ax_1_1]
+PASS Order12 1.3s
+Order13.txt bytes 24099 sha256 e600415dba98a6e1576f7bcc93fda834a697b7de2421f31fe93cf1d3093c43e5
+'HalfBound.StackCert.exact_13' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_13._native.native_decide.ax_1_1]
+PASS Order13 1.3s
+Order14.txt bytes 52514 sha256 b4a3a8f12538b43f34dba47fbd9bbe5fd4988e48f1a85d9d85a6e29bd2a5611a
+'HalfBound.StackCert.exact_14' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_14._native.native_decide.ax_1_1]
+PASS Order14 1.3s
+Order15.txt bytes 105873 sha256 7d636a0ca290d5ac427b5076e0b7e7710f049b2af2c5e4cceacc60bacbc80666
+'HalfBound.StackCert.exact_15' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_15._native.native_decide.ax_1_1]
+PASS Order15 1.3s
+Order16.txt bytes 214661 sha256 ea80c6ee1892bc5445b495a31e0fc0a8f2f15cedbed9270b0cd545378369947c
+'HalfBound.StackCert.exact_16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_16._native.native_decide.ax_1_1]
+PASS Order16 1.3s
+Order17.txt bytes 406192 sha256 06e2e58cc46aef03febf9e785595c4c3e46ee37756d8846a63f8a37a1afea47f
+'HalfBound.StackCert.exact_17' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_17._native.native_decide.ax_1_1]
+PASS Order17 1.3s
+Order18.txt bytes 772272 sha256 3a4dca2b31270d19e46308cbfbb0568750e2a7ded099c1ee4e50784150795063
+'HalfBound.StackCert.exact_18' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_18._native.native_decide.ax_1_1]
+PASS Order18 1.3s
+Order19.txt bytes 1391814 sha256 32f604a48d8e99ac967deaa4fb3b2cac98f47454b34c5e77beeb23bc5ddde04e
+'HalfBound.StackCert.exact_19' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_19._native.native_decide.ax_1_1]
+PASS Order19 1.4s
+Order20.txt bytes 2527175 sha256 01ad1d60487f4ed4aac82492f635b219cef99471c4f692d0889682a7a7ca6818
+'HalfBound.StackCert.exact_20' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_20._native.native_decide.ax_1_1]
+PASS Order20 1.5s
+Order21.txt bytes 4380036 sha256 3223af528830f3c7758969dcdb6faba5023172fb3c9a620bc87ecf73c44059ec
+'HalfBound.StackCert.exact_21' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_21._native.native_decide.ax_1_1]
+PASS Order21 1.5s
+Order22.txt bytes 7624784 sha256 27ab878d5ea177a6d72a601edfa623ff144096e163bc18a37f2ff208317f89db
+'HalfBound.StackCert.exact_22' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_22._native.native_decide.ax_1_1]
+PASS Order22 1.7s
+Order23.txt bytes 12796896 sha256 9256fecfea11d9e33ae22df0149d3163622ab23576ff8d7603788c8fff3c3fb9
+'HalfBound.StackCert.exact_23' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_23._native.native_decide.ax_1_1]
+PASS Order23 2.1s
+Order24.txt bytes 21605262 sha256 2ba61683e1b0680c6c031cad8fe30d0e2bfde7e4b37598a88af086b89f12bd09
+'HalfBound.StackCert.exact_24' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_24._native.native_decide.ax_1_1]
+PASS Order24 2.6s
+Order25.txt bytes 35289147 sha256 08fb233575ad5661c523aeac08d1ec7b182c0ba93f42679ee97564bf721f6d93
+'HalfBound.StackCert.exact_25' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_25._native.native_decide.ax_1_1]
+PASS Order25 3.4s
+Order26.txt bytes 57905197 sha256 eead1abd092275bfaa73062525b45971d298dc2e06d7d5fe76177e9244cc1f9c
+'HalfBound.StackCert.exact_26' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_26._native.native_decide.ax_1_1]
+PASS Order26 4.9s
+Order27.txt bytes 92401431 sha256 da44cc531cf26806d4c316b43c7d8cdedf03a4746060106e13f082c8b1cd237b
+'HalfBound.StackCert.exact_27' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_27._native.native_decide.ax_1_1]
+PASS Order27 7.1s
+Order28.txt bytes 148227955 sha256 fa85df7a8c1ef3fe23eebfe69fd09fca988a14715b26224bc65dc01871459271
+'HalfBound.StackCert.exact_28' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_28._native.native_decide.ax_1_1]
+PASS Order28 10.8s
+Order29.txt bytes 231796382 sha256 964e8b9d2f97a45a98a04c21a3b588723c0ab201c65f361a97d79e2e4061dc8c
+'HalfBound.StackCert.exact_29' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_29._native.native_decide.ax_1_1]
+PASS Order29 16.4s
+Order30.txt bytes 363865125 sha256 7374ea3d1075f6997434c1c83fe1794a4f8fc35ce3619436f4f1c771155556f2
+'HalfBound.StackCert.exact_30' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_30._native.native_decide.ax_1_1]
+PASS Order30 24.8s
+Order31.txt bytes 558990460 sha256 67d75ceb341780c91b2df5462a8e383c1b3e643507a73b2d35f6b50684417135
+'HalfBound.StackCert.exact_31' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_31._native.native_decide.ax_1_1]
+PASS Order31 37.1s
+Groups.txt bytes 430464332 sha256 c4e48ed99754744f6dfe2b3fbd23b95445e11de92b8b0d3b9b2dbf5bcf377905
+'HalfBound.StackCert.groups_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ groups_checked._native.native_decide.ax_1_1]
+PASS Groups 23.1s
+Extra.txt bytes 404867067 sha256 9d5d31dd178cac03c009609cd3de81cbf36bdb20f6774e628d68c6bd6d05bdbe
+'HalfBound.StackCert.extra_checked' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ extra_checked._native.native_decide.ax_1_1]
+PASS Extra 21.3s
+'HalfBound.screen_checked' depends on axioms: [screen_checked._native.native_decide.ax_1_1]
+PASS Screen 5.2s
+'HalfBound.StackCert.exact_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exact_10._native.native_decide.ax_1_1,
+ exact_11._native.native_decide.ax_1_1,
+ exact_12._native.native_decide.ax_1_1,
+ exact_13._native.native_decide.ax_1_1,
+ exact_14._native.native_decide.ax_1_1,
+ exact_15._native.native_decide.ax_1_1,
+ exact_16._native.native_decide.ax_1_1,
+ exact_17._native.native_decide.ax_1_1,
+ exact_18._native.native_decide.ax_1_1,
+ exact_19._native.native_decide.ax_1_1,
+ exact_20._native.native_decide.ax_1_1,
+ exact_21._native.native_decide.ax_1_1,
+ exact_22._native.native_decide.ax_1_1,
+ exact_23._native.native_decide.ax_1_1,
+ exact_24._native.native_decide.ax_1_1,
+ exact_25._native.native_decide.ax_1_1,
+ exact_26._native.native_decide.ax_1_1,
+ exact_27._native.native_decide.ax_1_1,
+ exact_28._native.native_decide.ax_1_1,
+ exact_29._native.native_decide.ax_1_1,
+ exact_30._native.native_decide.ax_1_1,
+ exact_31._native.native_decide.ax_1_1]
+PASS Orders 1.6s
+'HalfBound.exact_maximum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ screen_checked._native.native_decide.ax_1_1,
+ exact_10._native.native_decide.ax_1_1,
+ exact_11._native.native_decide.ax_1_1,
+ exact_12._native.native_decide.ax_1_1,
+ exact_13._native.native_decide.ax_1_1,
+ exact_14._native.native_decide.ax_1_1,
+ exact_15._native.native_decide.ax_1_1,
+ exact_16._native.native_decide.ax_1_1,
+ exact_17._native.native_decide.ax_1_1,
+ exact_18._native.native_decide.ax_1_1,
+ exact_19._native.native_decide.ax_1_1,
+ exact_20._native.native_decide.ax_1_1,
+ exact_21._native.native_decide.ax_1_1,
+ exact_22._native.native_decide.ax_1_1,
+ exact_23._native.native_decide.ax_1_1,
+ exact_24._native.native_decide.ax_1_1,
+ exact_25._native.native_decide.ax_1_1,
+ exact_26._native.native_decide.ax_1_1,
+ exact_27._native.native_decide.ax_1_1,
+ exact_28._native.native_decide.ax_1_1,
+ exact_29._native.native_decide.ax_1_1,
+ exact_30._native.native_decide.ax_1_1,
+ exact_31._native.native_decide.ax_1_1,
+ extra_checked._native.native_decide.ax_1_1,
+ groups_checked._native.native_decide.ax_1_1]
+'HalfBound.exact_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ screen_checked._native.native_decide.ax_1_1,
+ exact_10._native.native_decide.ax_1_1,
+ exact_11._native.native_decide.ax_1_1,
+ exact_12._native.native_decide.ax_1_1,
+ exact_13._native.native_decide.ax_1_1,
+ exact_14._native.native_decide.ax_1_1,
+ exact_15._native.native_decide.ax_1_1,
+ exact_16._native.native_decide.ax_1_1,
+ exact_17._native.native_decide.ax_1_1,
+ exact_18._native.native_decide.ax_1_1,
+ exact_19._native.native_decide.ax_1_1,
+ exact_20._native.native_decide.ax_1_1,
+ exact_21._native.native_decide.ax_1_1,
+ exact_22._native.native_decide.ax_1_1,
+ exact_23._native.native_decide.ax_1_1,
+ exact_24._native.native_decide.ax_1_1,
+ exact_25._native.native_decide.ax_1_1,
+ exact_26._native.native_decide.ax_1_1,
+ exact_27._native.native_decide.ax_1_1,
+ exact_28._native.native_decide.ax_1_1,
+ exact_29._native.native_decide.ax_1_1,
+ exact_30._native.native_decide.ax_1_1,
+ exact_31._native.native_decide.ax_1_1,
+ extra_checked._native.native_decide.ax_1_1,
+ groups_checked._native.native_decide.ax_1_1]
+'HalfBound.exact_odd_tie' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ screen_checked._native.native_decide.ax_1_1,
+ exact_10._native.native_decide.ax_1_1,
+ exact_11._native.native_decide.ax_1_1,
+ exact_12._native.native_decide.ax_1_1,
+ exact_13._native.native_decide.ax_1_1,
+ exact_14._native.native_decide.ax_1_1,
+ exact_15._native.native_decide.ax_1_1,
+ exact_16._native.native_decide.ax_1_1,
+ exact_17._native.native_decide.ax_1_1,
+ exact_18._native.native_decide.ax_1_1,
+ exact_19._native.native_decide.ax_1_1,
+ exact_20._native.native_decide.ax_1_1,
+ exact_21._native.native_decide.ax_1_1,
+ exact_22._native.native_decide.ax_1_1,
+ exact_23._native.native_decide.ax_1_1,
+ exact_24._native.native_decide.ax_1_1,
+ exact_25._native.native_decide.ax_1_1,
+ exact_26._native.native_decide.ax_1_1,
+ exact_27._native.native_decide.ax_1_1,
+ exact_28._native.native_decide.ax_1_1,
+ exact_29._native.native_decide.ax_1_1,
+ exact_30._native.native_decide.ax_1_1,
+ exact_31._native.native_decide.ax_1_1,
+ extra_checked._native.native_decide.ax_1_1,
+ groups_checked._native.native_decide.ax_1_1]
+'HalfBound.exact_maximum_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.exact_equality_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS 3 all-order results with 25 native decisions each.
+PASS 2 large-order results with only the 3 standard logical axioms.

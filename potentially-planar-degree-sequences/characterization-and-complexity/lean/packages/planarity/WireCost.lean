@@ -1,12 +1,11 @@
 import WireSearch
-import ElementaryCost
 
 /-! End-to-end explicit-entry recognition. Each tagged bit is read a
 bounded number of times. A graph witness is carried through both the
-finite small-order branch and the metered elementary frontier search. -/
+finite small-order branch and the metered direct-order frontier search. -/
 namespace Recognition.WireCost
 open SparseBoundary LayerCost AlgorithmCost
-attribute [local irreducible] ElementaryCost.search ElementaryRun.find
+attribute [local irreducible] DirectResult.search DirectResult.find
 
 private def graphOf (n a : Nat) : Graph n := ⟨BitVec.ofNat (pairCount n) a⟩
 private def tryCode (ds : List Nat) (a : Nat) :=
@@ -59,7 +58,7 @@ def construct : (ds : List Nat) → Option (Graph ds.length) × Nat
       let tinyResult := tiny ds
       (tinyResult.1,overhead+tinyResult.2)
     else
-      let found := ElementaryCost.search x xs (2*n-5)
+      let found := DirectResult.search x xs (2*n-5)
       (found.1,overhead+found.2)
 
 theorem construct_sound {ds : List Nat} {G : Graph ds.length} (hit : (construct ds).1=some G) :
@@ -74,8 +73,8 @@ theorem construct_sound {ds : List Nat} {G : Graph ds.length} (hit : (construct 
       split at hit
       · exact tiny_sound hit
       · rename_i order
-        have proof := ElementaryCost.large_reference x xs (Nat.le_of_not_lt order) (Nat.le_of_not_lt volume)
-        apply ElementaryRun.find_sound (x::xs) G
+        have proof := DirectResult.large_reference x xs (Nat.le_of_not_lt order) (Nat.le_of_not_lt volume)
+        apply DirectResult.find_sound (x::xs) G
         rw [←proof]
         simpa only [List.length_cons] using hit
 
@@ -94,7 +93,7 @@ theorem construct_iff (sep : SeparatorInput.WeightedPlanarSeparator) (ds : List 
       split
       · exact (tiny_iff _).mpr yes
       · rename_i big
-        simpa only [List.length_cons] using (ElementaryCost.search_iff sep x xs (Nat.le_of_not_lt big) bound).mpr yes
+        simpa only [List.length_cons] using (DirectResult.search_iff sep x xs (Nat.le_of_not_lt big) bound).mpr yes
 
 theorem construct_cost (ds : List Nat) : Fits ds.length 6000001 (construct ds).2 := by
   let n:=ds.length
@@ -113,7 +112,7 @@ theorem construct_cost (ds : List Nat) : Fits ds.length 6000001 (construct ds).2
         have t : Fits n 17000 (tiny (x::xs)).2 := (tiny_bound (x::xs) small).trans (constant n 17000)
         exact widen (overhead.plus t) _ (by decide)
       · rename_i large
-        have rest := ElementaryCost.search_cost x xs (2*(x::xs).length-5)
+        have rest := DirectResult.search_cost x xs (2*(x::xs).length-5)
           (by simp only [List.length_cons];omega) (Nat.le_of_not_lt volume)
         exact widen (overhead.plus rest) _ (by decide)
 
@@ -133,7 +132,7 @@ theorem run_iff (sep : SeparatorInput.WeightedPlanarSeparator) (bs : List Bool) 
   | none => rfl
   | some ds => cases ds with
     | nil => rfl
-    | cons a as => simp [construct_iff sep,ElementaryRun.find_iff sep]
+    | cons a as => simp [construct_iff sep,DirectResult.find_iff sep]
 
 /-- L is the actual bit length. The order parameter counts the vertex
 terminators and agrees with n on every well-formed input. -/

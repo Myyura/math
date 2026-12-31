@@ -1,0 +1,2 @@
+'HalfBound.nine_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.nine_tie' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,158 @@
+'Recognition.RevisionReduction.promised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionReduction.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionCost.compile_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionCost.compile_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionCost.polynomial_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionCost.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionCost.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RawVerifierResult.positive_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RawVerifierResult.wire_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionExpansion.graph_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionTree.minor_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionTree.det_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionArithmetic.kirchhoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionArithmetic.oriented_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionArithmetic.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionArithmetic.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionBase.q_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionBase.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionConstruction.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionFlow.euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionFlow.rigid_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionFlow.propagation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionFlow.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionFlow.owners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionFlow.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionFlow.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionReduction.bins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.StellationResult.planaric_iff_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.Layers.reverse_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionTests.extend_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionTests.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionMatching.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionMatching.planar_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionMatching.stacked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionMatching.linear' depends on axioms: [propext, Quot.sound]
+'Recognition.RevisionConnectivity.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionMatching.three_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionShape.item_degree' depends on axioms: [propext, Quot.sound]
+'Recognition.RevisionShape.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionShape.fixed_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionShape.support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionRank.coefficient_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionSeparation.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionRank.rank_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionSeparation.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionSeparation.formulas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionRank.middle_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionDisk.Cycle.all_turns' depends on axioms: [propext, Quot.sound]
+'Recognition.RevisionDisk.Cycle.seam_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionDisk.Cycle.aligned_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionDisk.Cycle.planar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionDisk.Cycle.degrees_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionDisk.Cycle.graph_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionDisk.Cycle.graph_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionDisk.Cycle.pending_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionDisk.Cycle.states_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionDisk.profile_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionDisk.compatible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionDisk.target_stacked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionDisk.stacked_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionClique.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionThreeTree.identification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionThreeTree.certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionThreeTree.reductions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionThreeTree.recognizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.StackedTable.Revision.amgm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionThreeTree.complexity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionThreeTree.fixed_types' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionThreeTree.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionThreeTree.logarithmic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionDisk.support_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionDisk.row_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionDisk.table_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionDisk.table_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.RevisionDisk.sqrt_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarDegreeSequences.FixedBudget.within_budget_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarDegreeSequences.FixedBudget.yes_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarDegreeSequences.FixedCost.source_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarDegreeSequences.FixedComplexity.linear_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarDegreeSequences.FixedComplexity.promised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarDegreeSequences.FixedComplexity.budget_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarDegreeSequences.FixedComplexity.divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarDegreeSequences.FixedComplexity.strong_np_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.EliminationResult.uncoloured_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 84 declarations.
+replaying PlanarDegreeSequences
+replaying PlanarDegreeSequences.FixedCost
+replaying PlanarDegreeSequences.PlanarBounds
+replaying PlanarDegreeSequences.EdgePatch
+replaying PlanarDegreeSequences.FixedGadget
+replaying PlanarDegreeSequences.FixedReverse
+replaying PlanarDegreeSequences.FixedBudget
+replaying PlanarDegreeSequences.FixedCut
+replaying PlanarDegreeSequences.FixedLabels
+replaying PlanarDegreeSequences.FixedForward
+replaying PlanarDegreeSequences.Budget
+replaying PlanarDegreeSequences.Orientation
+replaying PlanarDegreeSequences.FixedVerifier
+replaying PlanarDegreeSequences.FixedGraphic
+replaying PlanarDegreeSequences.Threshold
+replaying PlanarDegreeSequences.FixedResult
+replaying PlanarDegreeSequences.BudgetFlow
+replaying PlanarDegreeSequences.FixedComplexity
+replaying TraceDeterminant
+replaying PartitionInput
+replaying EliminationResult
+replaying Triangulation.Layers
+replaying RevisionTriangulate
+replaying RevisionTree
+replaying RevisionTower
+replaying RevisionThreeTree
+replaying RevisionTests
+replaying RevisionTable
+replaying RevisionSupport
+replaying RevisionStrips
+replaying RevisionShape
+replaying RevisionSerial
+replaying RevisionSeparation
+replaying RevisionSeparated
+replaying RevisionReduction
+replaying RevisionRealize
+replaying RevisionRankRows
+replaying RevisionRankPacking
+replaying RevisionRankMatrix
+replaying RevisionRankCoefficient
+replaying RevisionRank
+replaying RevisionPlan
+replaying RevisionPaths
+replaying RevisionOwners
+replaying RevisionMeter
+replaying RevisionMatching
+replaying RevisionLoad
+replaying RevisionFrame
+replaying RevisionFlow
+replaying RevisionExpansion
+replaying RevisionEuler
+replaying RevisionDiskVertices
+replaying RevisionDiskTriangle
+replaying RevisionDiskPlane
+replaying RevisionDiskMesh
+replaying RevisionDiskGraph
+replaying RevisionDiskFamilies
+replaying RevisionDiskDarts
+replaying RevisionDiskCycle
+replaying RevisionDiskConnect
+replaying RevisionDiskBounds
+replaying RevisionDiskAlign
+replaying RevisionDisk
+replaying RevisionDegrees
+replaying RevisionCost
+replaying RevisionConverse
+replaying RevisionConstruction
+replaying RevisionConnectivity
+replaying RevisionClique
+replaying RevisionBatch
+replaying RevisionBase
+replaying RevisionArithmetic
+Kernel replay succeeded for 72 modules.

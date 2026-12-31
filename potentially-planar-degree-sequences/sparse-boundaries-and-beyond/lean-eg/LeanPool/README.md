@@ -1,0 +1,3 @@
+## Sources and license
+
+The eight Lean modules in this directory are the dependencies of the implication from a spherical rotation system to exclusion of the two forbidden minors. They are copied unchanged from the local `recognition/supporting/lean-wagner/LeanPool` snapshot of Juan Pablo Traverso Gianini's work on planar list colouring. The snapshot is based on commit [5b262124ae6c99661cf1e75bd0351cc7faab80c5](https://github.com/jtraverso/planar-list-colouring/tree/5b262124ae6c99661cf1e75bd0351cc7faab80c5). The source headers retain the author's attribution and the notices about import adjustments for Lean 4.34.1 made in the recognition project. These files are distributed under the [Apache License, version 2.0](LICENSE).

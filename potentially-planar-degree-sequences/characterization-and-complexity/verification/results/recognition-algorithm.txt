@@ -1,0 +1,89 @@
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Build completed successfully (2256 jobs).
+'Recognition.DirectCut.count' depends on axioms: [propext, Quot.sound]
+'Recognition.DirectCut.count_exp' depends on axioms: [propext, Quot.sound]
+'Recognition.DirectCut.arc_count' depends on axioms: [propext]
+'Recognition.DirectCut.table_size' depends on axioms: [propext]
+'Recognition.DirectCut.find_spec' depends on axioms: [propext, Quot.sound]
+'Recognition.DirectCut.find_nonempty' depends on axioms: [propext, Quot.sound]
+'Recognition.DirectCut.find_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectTree.build_some' depends on axioms: [propext, Quot.sound]
+'Recognition.DirectTree.build_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectTree.calls_linear' depends on axioms: [propext, Quot.sound]
+'Recognition.DirectWork.tests_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectWork.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectWork.single_exponential' depends on axioms: [propext, Quot.sound]
+'Recognition.DirectPost.hierarchy_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectPost.perm_narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectPost.order_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectPlan.plan_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectPlan.plan_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectSites.number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectPin.vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectPin.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectPieces.component_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.BlockRouting.model_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectPieces.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectRoute.decoded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectMatch.checked_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectMatch.checked_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectMatch.compare_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectMeter.plan_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectMeter.fee_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectSchedule.attempt_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectSchedule.trial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectCache.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectCache.cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectCache.creation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectCache.fee_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectRun.prefix_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectRun.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectSearch.catalogue_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectSearchCost.comparison_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectSearchCost.search_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectResult.find_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectResult.find_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectResult.search_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.DirectResult.search_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.WireSearch.find_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.WireCost.construct_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.WireCost.construct_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.WireCost.run_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.WireOutput.accepts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.WireOutput.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.WireOutput.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.ListingResult.membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.ListingResult.no_duplicates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Recognition.ListingResult.runtime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 55 declarations and 15 executable guards.
+WireOutput.run and ListingResult.enumerate both use DirectCut.find, DirectTree.build, DirectPost.perm, DirectCache.prepare, DirectCache.lookup and BagMeter.compare.
+Neither entry calls the old subset-order planner.
+replaying ListingResult
+replaying WireOutput
+replaying WireSearch
+replaying WireCost
+replaying ElementaryCost
+replaying ElementaryCompare
+replaying ShadowRoutes
+replaying StateIncidence
+replaying BoundaryState
+replaying BlockRouting
+replaying DirectWork
+replaying DirectTree
+replaying DirectSites
+replaying DirectSearchCost
+replaying DirectSearch
+replaying DirectSchedule
+replaying DirectRun
+replaying DirectRoute
+replaying DirectResult
+replaying DirectPost
+replaying DirectPlan
+replaying DirectPin
+replaying DirectPieces
+replaying DirectMeter
+replaying DirectMatch
+replaying DirectCut
+replaying DirectCache
+Kernel replay succeeded for 27 modules.
+'Figure8.toggled' depends on axioms: [propext, Quot.sound]

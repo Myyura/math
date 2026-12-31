@@ -1,0 +1,79 @@
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Checking StreamStats
+'SparseBoundary.StreamStats.streaming_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking DirectRepairs
+'SparseBoundary.DirectRepairs.bipyramid_spoke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBoundary.DirectRepairs.triangle_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CommonLift
+'SparseBoundary.CommonLift.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBoundary.CommonLift.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBoundary.CommonLift.third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBoundary.CommonLift.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SparseBoundary.CommonLift.fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GapPairs
+'SparseBoundary.Fan.strict_layout_pairs' depends on axioms: [propext, Quot.sound]
+Checking Narrow
+'HalfBound.Strict.narrow_singles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NarrowGraphSplit
+
+Checking NarrowGraphPack
+
+Checking NarrowGraphOrder
+
+Checking NarrowGraph
+'HalfBound.Strict.narrow_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Tie
+'HalfBound.Strict.nine_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.nine_graphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SevenCut
+'HalfBound.Strict.seven_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.seven_cut_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Apex
+'HalfBound.Strict.mixed_apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.ext_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Mixed
+'HalfBound.Strict.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Filters
+
+Checking PayChain
+'HalfBound.Strict.pay_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Proof
+'HalfBound.Strict.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Splice
+'HalfBound.Strict.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SpliceStability
+'HalfBound.Strict.full_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.partial_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Restore
+'HalfBound.Strict.restore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.restore_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.spliceFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Chain
+'HalfBound.Strict.chain_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Four
+'HalfBound.Strict.four_twos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.four_twos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Finish
+'HalfBound.Strict.finish_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking One
+'HalfBound.Strict.one_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Medium
+
+Checking Reduction
+
+Checking Stability
+'HalfBound.Strict.bounds_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Direct
+'HalfBound.Strict.long_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.stability_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.direct_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.direct_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LowOrders
+'HalfBound.Strict.small_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.small_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.symmetric_minimum_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HalfBound.Strict.six_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS direct proofs

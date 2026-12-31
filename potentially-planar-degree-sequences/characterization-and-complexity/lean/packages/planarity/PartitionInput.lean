@@ -6,7 +6,7 @@ import EmbeddingBridge
 namespace Recognition.SATBridge
 open Reduction SparseBoundary
 
-private def fiber {n m : Nat} (f : Fin n → Fin m) (r : Fin m) :=
+def fiber {n m : Nat} (f : Fin n → Fin m) (r : Fin m) :=
   Finset.univ.filter fun i => f i = r
 
 private theorem fiber_data {n m : Nat} (f : Fin n → Fin m) (w : Fin n → Nat) (r : Fin m) :
@@ -25,7 +25,7 @@ private theorem fiber_data {n m : Nat} (f : Fin n → Fin m) (w : Fin n → Nat)
   rw [List.length_map,List.toFinset_card_of_nodup nd,List.sum_toFinset _ nd]
   exact ⟨rfl,rfl⟩
 
-private theorem indexed_assignment (I : Instance) :
+theorem indexed_assignment (I : Instance) :
     ThreePartition I ↔ ∃ f : Fin I.weights.length → Fin I.bins,
       ∀r, (fiber f r).card = 3 ∧ (fiber f r).sum (fun i => I.weights[i]) = I.capacity := by
   constructor

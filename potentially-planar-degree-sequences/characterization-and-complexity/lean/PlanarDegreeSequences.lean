@@ -1,9 +1,11 @@
-import SparseBoundary
-import Recognition
-import WagnerBridge
-import PlanarDegreeSequences.MidpointRepair
-import PlanarDegreeSequences.Support
-import PlanarDegreeSequences.Extremal
-import PlanarDegreeSequences.FixedComplexity
+import RevisionTests
+import RevisionThreeTree
+import RevisionArithmetic
+import RevisionSeparation
+import RevisionDisk
+import RevisionSupport
+import RevisionTable
+import PlanarDegreeSequences.Orientation
+import PlanarDegreeSequences.Threshold
 
-/-! Lean companion to *Potentially planar degree sequences: characterization and complexity*. -/
+/-! Verification entry point for the recognition and complexity manuscript. -/

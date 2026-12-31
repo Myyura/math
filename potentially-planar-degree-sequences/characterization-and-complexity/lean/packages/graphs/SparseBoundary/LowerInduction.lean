@@ -33,7 +33,7 @@ theorem lower_repair : Planaric [1,5,4,4,4,4,2] := by
   have h' := planaric_attach_leaf h (5 : Fin 6)
   exact (planaric_perm (d:=[1,5,4,2,4,4,4]) (e:=[1,5,4,4,4,4,2]) (by decide)).mp h'
 
-/-- Leaf-free form of Theorem 3.2, including the previously published
+/-- Leaf-free form of Theorem 1, including the previously published
     strictly sparser range. -/
 def FirstWithoutLeaves : Prop :=
   ∀ d : List Nat, d≠[] → (∀ x∈d, 2≤x) → Graphic d → d.sum+2≤4*d.length →

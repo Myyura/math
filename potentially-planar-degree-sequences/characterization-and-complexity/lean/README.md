@@ -1,36 +1,28 @@
-# Lean verification
+# Theorem index
 
-The Lean 4 companion to *Potentially planar degree sequences: characterization and complexity* uses `import PlanarDegreeSequences`. Run these commands from this directory. [Elan](https://github.com/leanprover/elan) selects Lean 4.34.1, and the [Lake manifest](lake-manifest.json) pins mathlib and its dependencies.
+[Recognition paper](../) · [Build and verification](../verification/) · [Third-party sources](THIRD_PARTY.md)
 
-```sh
-lake exe cache get
-lake build
-lake env lean Audit.lean
-```
+The top-level Lake project contains the budget proofs. The main recognition modules live in [packages/planarity](packages/planarity/). The packages for [graphs](packages/graphs/), [recognition](packages/recognition/) and the [sparse results needed by the reduction](packages/sparse/) are local dependencies.
 
-[Audit.lean](Audit.lean) prints the transitive axiom dependencies of the principal declarations. The [verification instructions](../verification/README.md) cover the full kernel replay, source checksums and independent computational checks.
+| Paper | Declaration or module | Scope |
+| --- | --- | --- |
+| Theorems 1.1 and 2.3 | [RevisionReduction](packages/planarity/RevisionReduction.lean), [RevisionCost](packages/planarity/RevisionCost.lean), [RevisionArithmetic](packages/planarity/RevisionArithmetic.lean) | Restricted reduction, size, charge bounds and the arithmetic criterion, including the matrix-tree expansion. |
+| Theorem 2.1 | [RowRecognition](packages/planarity/RowRecognition.lean) | Ordered interval criterion under the canonical ordering hypothesis. |
+| Section 2.1 | [BoundaryOrders](packages/planarity/BoundaryOrders.lean).exponential_orders | For q twos and 4q ones, all permutations of q ones and q twos are reachable after 2q insertions with empty neighbourhoods. Every row can be cleared with the same remaining 3q leaves. The count is the central binomial coefficient. |
+| Proposition 2.2 | [MidpointResult](packages/planarity/MidpointResult.lean).no_affine_characterization | The obstruction for simultaneous affine inequalities. |
+| Corollary 3.4 | [RevisionSeparation](packages/planarity/RevisionSeparation.lean) | Rank bounds for the coefficient matrix with the specified prefix and suffix indexing. |
+| Section 4, overview | [BoundaryCosts](packages/planarity/BoundaryCosts.lean).prefix_width, [CompactBoundary](packages/planarity/CompactBoundary.lean).compact_catalogue | A fixed-width baseline counts names, degrees, endpoints and block indices. The compact representation uses the plane drawing. The residual multiset is treated separately. |
+| Section 4.1, p. 13 | [BoundaryExample.lean](../verification/scripts/BoundaryExample.lean) | Fourteen finite checks run the labelled transitions on the triangular bipyramid. They cover the merger of two blocks, retirement of x, two rejected continuations and recovery of the nine red edges. |
+| Theorem 1.2 | [DirectRun](packages/planarity/DirectRun.lean), [DirectSearchCost](packages/planarity/DirectSearchCost.lean), [WireOutput](packages/planarity/WireOutput.lean) | The saved order comes from the separator tree on a decoded record. The checks include the binary input interface and recovery of a labelled realization. |
+| Corollary 4.3 | [PartitionOutputs](packages/planarity/PartitionOutputs.lean).lower, [PartitionOutputs](packages/planarity/PartitionOutputs.lean).enumerated, [ListingResult](packages/planarity/ListingResult.lean) | The list built by growing a tree one leaf at a time determines the integer partition of n−2. Its sorted representative belongs to the reference output. Completeness of the fast algorithm transfers this injection to its output. |
+| Proposition 4.4 | [RevisionDisk](packages/planarity/RevisionDisk.lean), [RingOrder](packages/planarity/RingOrder.lean), [TriangleOrder](packages/planarity/TriangleOrder.lean), [DiskOrderCosts](packages/planarity/DiskOrderCosts.lean) | Disk compatibility, two consecutive levels in the cyclic order, at most nine shared vertices in the triangular order, and the associated prefix encodings. |
+| Proposition 5.1 | [RevisionThreeTree](packages/planarity/RevisionThreeTree.lean), [RevisionDiskBounds](packages/planarity/RevisionDiskBounds.lean) | Degrees of planar 3-trees, table bounds and rows realized by the same target. |
+| Theorem 5.2 | [FixedBudget.budget_flow](PlanarDegreeSequences/BudgetFlow.lean), [FixedComplexity](PlanarDegreeSequences/FixedComplexity.lean) | Three full insertions, adjustment of the core and the two budget choices. The augmented list has length p+r. |
+| Appendix A | [EliminationResult](packages/planarity/EliminationResult.lean) | Elimination of bounded-degree prescribed edges, recovery of an induced realization and preservation of stacked witnesses in the forward direction. |
 
-## Theorem index
+## Scope of verification
 
-| Paper | Lean declarations and sources |
-| --- | --- |
-| Theorem 1.1. Strong NP-completeness at sum $6n-12$ | [Reduction and promises](packages/planarity/HardnessResult.lean), [unary reduction](packages/planarity/UnaryHardness.lean), [certificate verifier](packages/planarity/RawVerifierResult.lean) |
-| Theorem 1.2. Subexponential recognition and labelled construction | [Acceptance, labelled edges and running time](packages/planarity/WireOutput.lean) |
-| Theorem 2.1. Ordered interval criterion | [Equivalence with a successful run](packages/planarity/RowRecognition.lean) |
-| Proposition 2.2. Thirteen-vertex midpoint obstruction | [No family of simultaneous affine inequalities suffices](packages/planarity/MidpointResult.lean), [endpoint witnesses](packages/planarity/MidpointWitnesses.lean), [minimum repair budget of one](PlanarDegreeSequences/MidpointRepair.lean) (`MidpointRepair.minimum_is_one`) |
-| Theorem 2.3. Arithmetic criterion in the degrees | [Finite difference of a determinant](packages/planarity/TraceDeterminant.lean) |
-| Lemma 3.1. Exact minimum subdivision budget | [Attainment and equality with the support formula](PlanarDegreeSequences/Support.lean), [suppression](PlanarDegreeSequences/SupportSuppress.lean), [expansion](PlanarDegreeSequences/SupportExpand.lean) |
-| Theorems 3.2–3.3. The first two sparse layers beyond the Bar-Noy bound | [Full classification](packages/sparse/FullBoundary.lean), [quantifiers and exception list](../verification/AuditEG.lean) |
-| Corollary 3.4. Eight core vertices suffice at the upper layer | [Threshold and seven-core examples](packages/sparse/BoundaryCorollaries.lean), [the $p-6$ budget for maximal-sum lists](PlanarDegreeSequences/Budget.lean) |
-| Proposition 3.5 and Section 5. The fixed-order spectrum and extremal budget | [Lists attaining prescribed budgets](PlanarDegreeSequences/Spectrum.lean), [the two bounds on the maximum](PlanarDegreeSequences/Extremal.lean) |
-| Lemmas 4.1–4.3. Encoding and eliminating prescribed edges | [Encoding](packages/recognition/SourceMap.lean), [converse](packages/recognition/SourceConverse.lean), [inverting a stellation](packages/planarity/StellationResult.lean), [edge elimination](packages/planarity/EliminationResult.lean) |
-| Corollary A.1 and Appendix A.1. Maximal planar graphs and planar 3-trees | [Hardness and certificates](packages/planarity/TargetLanguagesResult.lean), [stacked realizations](packages/planarity/TargetStackedBridge.lean), [decision table and fixed-type cost](packages/planarity/StackedTableResult.lean) |
-| Theorem A.2. Hardness for each fixed positive budget and for $p/29-1$ when $29$ divides $p$ | [Both reductions and their promises](PlanarDegreeSequences/FixedComplexity.lean), [geometric correctness](PlanarDegreeSequences/FixedResult.lean), [NP verifier](PlanarDegreeSequences/FixedVerifier.lean) |
-| Lemmas D.1–D.2. Partial triangulations and the boundary catalogue | [Face transitions](packages/planarity/FaceSearch.lean), [catalogue](packages/planarity/CatalogueResult.lean) |
-| Corollary D.3. Listing the degree multisets once each in subexponential total time | [Output specification, count bounds and running time](packages/planarity/ListingResult.lean) |
-
-## Verification scope
-
-The proofs use a common [finite simple graph model](packages/graphs/SparseBoundary/Graph.lean). The [Wagner bridge](packages/planarity/EmbeddingBridge.lean) relates forbidden minors to the embedding model. Three statement types expose the classical inputs used in the paper. Completeness of the interval rule assumes a [canonical ordering](packages/planarity/CanonicalRow.lean), completeness of the search assumes a [cost-weight planar separator](packages/planarity/SeparatorInput.lean), and the determinant criterion assumes the [weighted matrix-tree expansion](packages/planarity/KirchhoffInput.lean). Lean checks each implication with its input as a hypothesis.
-
-The hardness statements provide explicit polynomial reductions from SAT and polynomially bounded bit certificates. Running-time declarations charge elementary operations in the recognition library. The paper uses SAT completeness and the simulation of these operations to state the conventional complexity consequences. The [planar 3-tree application](packages/planarity/TargetLanguagesThreeTree.lean) invokes the classical equivalence with sequential face insertion. The sparse proof checks the classification on all orders. Section 3 gives the word-RAM time bound for its histogram algorithm. [Third-party sources and licenses](THIRD_PARTY.md)
+* The canonical ordering theorem is an explicit hypothesis for completeness of the interval criterion. Completeness of the general search and fast enumeration uses the cost-weight planar separator theorem. Neither external theorem is derived here. The axiom audit alone cannot detect a hypothesis passed as an argument.
+* RingOrder uses the oriented face multiset of the two disks. TriangleOrder lists the triangles for arbitrary chain lengths. The counts bound vertices incident with both read and unread faces at every cut. DiskOrderCosts uses a ClosedTrace and a Labelling identifying its faces and vertex names with the supplied triples. Given this correspondence, replay and the boundary length bounds are proved for every prefix. This project does not include an automatic conversion of both geometric models into such a trace. SeamOrder gives a separate, general stable reordering argument for any prescribed cut.
+* Running time refers to the explicit cost models of the programs. The transfer from the SAT reductions to the conventional complexity classes uses the standard completeness and simulation results. The rank, compatibility, table and output lower bounds do not establish a lower bound on the running time of general single-input recognition.
+* Three sets of axiom queries cover 46, 84 and 55 declarations. The extra query for Figure 8 brings the total to 186. Kernel replay covers 110 distinct local modules after removing overlaps. The only reported axioms are drawn from propext, Classical.choice and Quot.sound. The finite checks for the five-vertex example run with or without the full flag. These checks and the disk tests are separate from the axiom queries.

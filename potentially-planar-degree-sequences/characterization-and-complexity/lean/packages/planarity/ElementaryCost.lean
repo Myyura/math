@@ -30,17 +30,17 @@ theorem measured_bag (A : Colored k) (B : Colored l) :
     · simp only [dite_eq_left pos,BagMeter.subsets_cost]
     · simp only [dite_eq_right pos]
 
-private theorem widen {n a b x : Nat} (h : Fits n a x) (le : a ≤ b) : Fits n b x :=
+theorem widen {n a b x : Nat} (h : Fits n a x) (le : a ≤ b) : Fits n b x :=
   h.trans (Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_right _ le))
 
-private theorem scaled (d n k : Nat) (small : k≤budget n) :
+theorem scaled (d n k : Nat) (small : k≤budget n) :
     Fits n (d*6601) (2^(d*(k+1))) := by
   apply Nat.pow_le_pow_right (by decide)
   unfold budget at small
   calc d*(k+1) ≤ d*(6601*(n.sqrt+1)) := Nat.mul_le_mul_left _ (by omega)
        _ = d*6601*(n.sqrt+1) := by ring
 
-private theorem bag_bound {A : Colored k} {B : Colored l} (n : Nat) (cap : k≤budget n)
+theorem bag_bound {A : Colored k} {B : Colored l} (n : Nat) (cap : k≤budget n)
     (room : l≤budget n) (D : BagHom.Layout A (width n)) : Fits n 5036600 (bagWork A B) := by
   rw [bagWork];split <;> rename_i pos
   · have arg := BagArithmetic.total_arithmetic A B (⟨0,pos⟩ : Fin l) (budget n) 84 cap room D

@@ -143,6 +143,10 @@ structure Step (R : Model (layer T q).degrees) where
     R.triangle i j k
   allOld : ∀ i j k, i < T.degrees.length → j < T.degrees.length → k < T.degrees.length →
     R.triangle i j k → i ∈ selectedLabels T q
+  /-- Two unfilled old faces through an old vertex agree up to orientation. -/
+  uniqueOld : ∀ i j k u v, i < T.degrees.length → j < T.degrees.length →
+    k < T.degrees.length → u < T.degrees.length → v < T.degrees.length →
+    R.triangle i j k → R.triangle i u v → (j = u ∧ k = v) ∨ (j = v ∧ k = u)
   independent : ∀ i j, T.degrees.length ≤ i → T.degrees.length ≤ j → ¬ R.edge i j
   star : ∀ i, T.degrees.length ≤ i → i < (layer T q).degrees.length →
     ∃ a b c, a < T.degrees.length ∧ b < T.degrees.length ∧ c < T.degrees.length ∧
@@ -230,7 +234,7 @@ theorem reverse_step (R : Model (layer T q).degrees) (valid : TableValid T.degre
     exact ⟨x,by grind⟩
   have indep (x y : R.V) (hx : P.fresh x) (hy : P.fresh y) : ¬ R.map.adj x y :=
     cubic_independent R.map five (P.cubic _ hx) (P.cubic _ hy)
-  refine ⟨⟨base,bounded,?_,?_,?_,?_,?_⟩⟩
+  refine ⟨⟨base,bounded,?_,?_,?_,?_,?_,?_⟩⟩
   · intro i j hi hj
     constructor
     · rintro ⟨a,b,ha,hb,edge⟩
@@ -246,6 +250,16 @@ theorem reverse_step (R : Model (layer T q).degrees) (valid : TableValid T.degre
       a.val,b.val,c.val,hx,rfl,rfl,f⟩
   · rintro i j k hi hj hk ⟨x,y,z,hx,hy,hz,f⟩
     exact hx ▸ (selected_iff ⟨x,old hx hi⟩).mpr ⟨⟨y,old hy hj⟩,⟨z,old hz hk⟩,f⟩
+  · rintro i j k u v hi hj hk hu hv ⟨x,y,z,hx,hy,hz,f⟩ ⟨w,b,c,hw,hb,hc,g⟩
+    have eq := R.inj w x (hw.trans hx.symm)
+    subst w
+    have h := (recover ⟨x,old hx hi⟩).2.2.2
+      ⟨y,old hy hj⟩ ⟨z,old hz hk⟩ ⟨b,old hb hu⟩ ⟨c,old hc hv⟩ f g
+    rcases h with ⟨e,d⟩ | ⟨e,d⟩
+    · exact .inl ⟨hy.symm.trans ((congrArg (fun t : P.Old => R.label t.val) e).trans hb),
+        hz.symm.trans ((congrArg (fun t : P.Old => R.label t.val) d).trans hc)⟩
+    · exact .inr ⟨hy.symm.trans ((congrArg (fun t : P.Old => R.label t.val) e).trans hc),
+        hz.symm.trans ((congrArg (fun t : P.Old => R.label t.val) d).trans hb)⟩
   · rintro i j hi hj ⟨x,y,hx,hy,e⟩
     exact indep x y ((F x).mpr (hx ▸ hi)) ((F y).mpr (hy ▸ hj)) e
   · intro i hi boundI
