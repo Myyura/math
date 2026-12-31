@@ -12,3 +12,4 @@ path = "packages/planarity"
 
 [[lean_lib]]
 name = "PlanarDegreeSequences"
+globs = ["PlanarDegreeSequences", "PlanarDegreeSequences.+"]
